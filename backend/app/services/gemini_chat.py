@@ -1,6 +1,7 @@
 """Gemini career assistant with retrieved document context and prompt-injection boundaries."""
 from __future__ import annotations
 import logging
+import asyncio
 from fastapi import HTTPException
 from app.core.config import settings
 
@@ -32,11 +33,15 @@ USER QUESTION:
 Provide a helpful answer. When using retrieved excerpts, mention their source filenames in the answer."""
     client = genai.Client(api_key=settings.gemini_api_key)
     try:
-        response = await client.aio.models.generate_content(
-            model=settings.gemini_model,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.3, max_output_tokens=1200),
-        )
+        response = await asyncio.to_thread(
+    client.models.generate_content,
+    model=settings.gemini_model,
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        temperature=0.3,
+        max_output_tokens=1200
+    ),
+)
         answer = (response.text or "").strip()
         if not answer:
             raise HTTPException(status_code=502, detail="Gemini returned an empty response. Please try again.")
