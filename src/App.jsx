@@ -56,7 +56,6 @@ const SESSIONS = [
   {id:"resume",     label:"📄 Resume Builder"},
   {id:"planner",    label:"📅 Study Planner"},
   {id:"internship", label:"🎓 Courses"},
-  {id:"mentor",     label:"🤖 AI Mentor"},
   {id:"platform",   label:"⚙️ Platform"},
 ];
 
@@ -291,6 +290,10 @@ const splitSemi=v=>v?String(v).split(";").map(s=>s.trim()).filter(Boolean):[];
 
 export default function App() {
   const { account } = useAuth();
+  const isWorkspaceRole = ["company", "admin"].includes(account?.profile?.role);
+  const mentorAccountKey = account?.user?.id ?? "guest";
+  const mentorDialogRef = useRef(null);
+  const [mentorOpenedFor, setMentorOpenedFor] = useState(null);
   const [session,setSession]=useState("home");
   const [isDark,setIsDark]=useState(false);
   const [fontSize,setFontSize]=useState(15); // base font size px
@@ -775,7 +778,19 @@ export default function App() {
   const pathResults=useMemo(()=>{if(!pathSearch||pathSearch.length<2)return[];const ql=pathSearch.toLowerCase();const aliases=Object.entries(SEARCH_ALIASES).find(([k])=>k===ql)?.[1]||[];return PATHWAY_DATA.filter(p=>p.Career_name.toLowerCase().includes(ql)||aliases.includes(p.Career_name)).slice(0,8);},[pathSearch]);
   const jobData=useMemo(()=>{let d=CAREER_DATA.filter(c=>c.demand_score);if(jobCat!=="all")d=d.filter(c=>c.Category===jobCat);return[...d].sort((a,b)=>b.demand_score-a.demand_score).slice(0,30);},[jobCat]);
 
-  const navTo=(sess,careerName)=>{if(careerName){const pw=PATHWAY_DATA.find(p=>p.Career_name===careerName)||null;setPathCareer(pw);setPathSearch(careerName);}setSession(sess);};
+  const openMentor = () => {
+    mentorDialogRef.current?.showModal();
+    setMentorOpenedFor(mentorAccountKey);
+  };
+
+  const navTo=(sess,careerName)=>{
+    if (sess === "mentor") {
+      openMentor();
+      return;
+    }
+    if(careerName){const pw=PATHWAY_DATA.find(p=>p.Career_name===careerName)||null;setPathCareer(pw);setPathSearch(careerName);}
+    setSession(sess);
+  };
 
   // ════════ RENDERS ════════════════════════════════════════════════════════
 
@@ -801,7 +816,6 @@ export default function App() {
     resume:"Resume Builder creates an ATS-optimised resume. Fill your details, paste the job description, click Generate ATS Resume to see your match score. Download as RTF.",
     planner:"Study Planner has four tabs: Goals (study targets), Exam Countdown (days until exams), Schedule (weekly timetable), and Habits (streak tracking).",
     internship:"Courses & Internship — coming soon! Curated courses and internship opportunities matched to your career results.",
-    mentor:"Chat with your AI career mentor, upload private PDF/DOCX knowledge documents, and ask questions grounded in retrieved document sections.",
   };
 
   const InfoButton=({page})=>{
@@ -2655,7 +2669,6 @@ const currentAssessmentSnapshot = {
       case "simulation": return renderSimulation();
       case "jobmarket5": return renderJobMarket5();
       case "internship": return comingSoon("💼","Courses & Internship","Curated courses and internship finder for your career","#94a3b8",["🔍 Listings matching your assessment","📍 Filter by location & stipend","🏢 Top companies","📝 One-click resume + JD match"]);
-      case "mentor":     return <AICareerMentor />;
       case "platform":   return <PlatformStatus C={C} isDark={isDark} />;
       default:           return renderHome();
     }
@@ -2714,7 +2727,7 @@ const currentAssessmentSnapshot = {
       </div>
       {/* Nav scroll */}
       <nav style={{background:"transparent",padding:"0 14px 10px",display:"flex",alignItems:"center",gap:"2px",overflowX:"auto",overflowY:"hidden",scrollbarWidth:"none",WebkitOverflowScrolling:"touch",width:"100%",maxWidth:"100vw"}}>
-        {SESSIONS.filter(s => ["company", "admin"].includes(account?.profile?.role) ? s.id === "home" : account?.profile?.role === "student" ? true : s.id !== "careerhub").map(s=>(
+        {SESSIONS.filter(s => isWorkspaceRole ? s.id === "home" : account?.profile?.role === "student" ? true : s.id !== "careerhub").map(s=>(
           <button key={s.id} onClick={()=>{
             if(s.id==="assessment"){setSession("assessment");setStep(-1);}
             else if(s.id==="coursetest"){setSession("coursetest");setCourseStep(-1);}
@@ -2730,8 +2743,28 @@ const currentAssessmentSnapshot = {
         ))}
       </nav>
     </div>
-    <main style={{flex:1,padding:"28px 22px",maxWidth:"980px",margin:"0 auto",width:"100%",minWidth:0,overflowX:"hidden",boxSizing:"border-box"}}>
+    <main style={{flex:1,padding:"28px 22px",paddingBottom:isWorkspaceRole?28:78,maxWidth:"980px",margin:"0 auto",width:"100%",minWidth:0,overflowX:"hidden",boxSizing:"border-box"}}>
       {renderSession()}
     </main>
+    {!isWorkspaceRole && <>
+      <button type="button" className="cc-mentor-launcher" aria-haspopup="dialog"
+        aria-controls="cc-mentor-dialog" onClick={openMentor}
+        style={{background:C.accent,color:isDark?C.bg:"#fff"}}>
+        <span aria-hidden="true">🤖</span> AI Mentor
+      </button>
+      <dialog key={mentorAccountKey} id="cc-mentor-dialog" ref={mentorDialogRef}
+        className="cc-mentor-dialog" aria-label="AI Mentor"
+        style={{background:C.bg,color:C.textPrimary,borderColor:C.cardBorder,
+          "--cc-text":C.textPrimary,"--cc-muted":C.textSecondary,"--cc-card":C.card,
+          "--cc-soft":C.inputBg,"--cc-border":C.cardBorder}}>
+        <div className="cc-mentor-dialog-header">
+          <button type="button" className="cc-mentor-close" aria-label="Close AI Mentor"
+            onClick={()=>mentorDialogRef.current?.close()}>×</button>
+        </div>
+        <div className="cc-mentor-dialog-content">
+          {mentorOpenedFor === mentorAccountKey && <AICareerMentor />}
+        </div>
+      </dialog>
+    </>}
   </div>);
 }

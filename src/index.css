@@ -125,6 +125,76 @@ canvas {
   }
 }
 
+.cc-mentor-launcher,
+.cc-mentor-dialog {
+  --mentor-gutter: clamp(12px, 3vw, 24px);
+  --mentor-right: max(var(--mentor-gutter), env(safe-area-inset-right));
+  --mentor-bottom: max(var(--mentor-gutter), env(safe-area-inset-bottom));
+  position: fixed;
+  right: var(--mentor-right);
+  bottom: var(--mentor-bottom);
+}
+
+.cc-mentor-launcher {
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 24%);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.cc-mentor-dialog {
+  top: auto;
+  left: auto;
+  width: min(880px, calc(100% - var(--mentor-right) - var(--mentor-gutter)));
+  max-width: none;
+  max-height: min(780px, calc(100dvh - var(--mentor-bottom) - var(--mentor-gutter)));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 28%);
+}
+
+.cc-mentor-dialog::backdrop {
+  background: rgb(0 0 0 / 36%);
+}
+
+.cc-mentor-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 10px;
+  background: inherit;
+}
+
+.cc-mentor-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cc-border);
+  border-radius: 50%;
+  color: inherit;
+  background: var(--cc-card);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.cc-mentor-dialog-content {
+  padding: 0 clamp(12px, 3vw, 24px);
+}
+
 /* Platform foundation page: calm, editorial styling that sits beside the original app. */
 .cc-platform-page {
   width: min(100%, 920px);
