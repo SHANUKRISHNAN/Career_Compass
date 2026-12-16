@@ -1,39 +1,44 @@
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "../contexts/AuthContext.jsx";
 import { apiRequest } from "../services/api.js";
 
 const panel = { background: "var(--cc-card, #fff)", border: "1px solid var(--cc-border, #e7e5e4)", borderRadius: 18 };
 
 export default function AICareerMentor() {
+  const { account } = useAuth();
+  const canUpload = account?.profile?.role === "student";
   const [documents, setDocuments] = useState([]);
   const [selected, setSelected] = useState([]);
   const [messages, setMessages] = useState([{ role: "assistant", text: "Hi! I’m your CareerCompass mentor. Ask me about career choices, study plans, interviews, or documents you upload. I’ll distinguish document-backed answers from general guidance." }]);
   const [question, setQuestion] = useState("");
   const [assessmentContext, setAssessmentContext] = useState("");
   const [consent, setConsent] = useState(false);
+  const [uploadConsent, setUploadConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [notice, setNotice] = useState("");
+  const [chatNotice, setChatNotice] = useState("");
+  const [documentNotice, setDocumentNotice] = useState("");
   const bottomRef = useRef(null);
+  const documentInput = useRef(null);
 
   const loadDocuments = async () => {
     try { setDocuments(await apiRequest("/api/v1/knowledge/documents")); }
-    catch (error) { setNotice(error.message || "Sign in to use your private knowledge base."); }
+    catch (error) { setDocumentNotice(error.message || "Could not load your documents."); }
   };
-  useEffect(() => { loadDocuments(); }, []);
+  useEffect(() => { if (canUpload) loadDocuments(); }, [canUpload]);
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy]);
 
   const uploadDocument = async (file) => {
-    if (!file) return;
-    if (!consent) { setNotice("Please confirm consent before uploading a document for AI processing."); return; }
+    if (!file || !canUpload || !uploadConsent || uploading) return;
     const form = new FormData();
     form.append("file", file);
     form.append("consent_to_ai_processing", "true");
-    setUploading(true); setNotice("");
+    setUploading(true); setDocumentNotice("");
     try {
       const result = await apiRequest("/api/v1/knowledge/documents", { method: "POST", body: form });
-      setNotice(`${result.filename} added (${result.chunk_count} searchable sections).`);
+      setDocumentNotice(`${result.filename} added (${result.chunk_count} searchable sections).`);
       await loadDocuments();
-    } catch (error) { setNotice(error.message); }
+    } catch (error) { setDocumentNotice(error.message); }
     finally { setUploading(false); }
   };
 
@@ -42,16 +47,16 @@ export default function AICareerMentor() {
       await apiRequest(`/api/v1/knowledge/documents/${id}`, { method: "DELETE" });
       setDocuments((items) => items.filter((item) => item.id !== id));
       setSelected((items) => items.filter((value) => value !== id));
-      setNotice("Document deleted from your private knowledge base.");
-    } catch (error) { setNotice(error.message); }
+      setDocumentNotice("Document deleted from your private knowledge base.");
+    } catch (error) { setDocumentNotice(error.message); }
   };
 
   const send = async () => {
     const message = question.trim();
     if (!message || busy) return;
-    if (!consent) { setNotice("Please confirm consent before sending your question to Gemini."); return; }
+    if (!consent) { setChatNotice("Please confirm consent before sending your question to Gemini."); return; }
     setMessages((items) => [...items, { role: "user", text: message }]);
-    setQuestion(""); setBusy(true); setNotice("");
+    setQuestion(""); setBusy(true); setChatNotice("");
     try {
       const result = await apiRequest("/api/v1/knowledge/chat", {
         method: "POST",
@@ -74,6 +79,7 @@ export default function AICareerMentor() {
     .cc-mentor .cc-input { width: 100%; border: 1px solid var(--cc-border, #e7e5e4); background: var(--cc-card, white); color: inherit; border-radius: 12px; padding: 11px 12px; box-sizing: border-box; outline-offset: 2px; }
     .cc-mentor .cc-primary { background: #315f56; color: white; border: 0; border-radius: 11px; padding: 11px 17px; font-weight: 650; }
     .cc-mentor .cc-secondary { background: transparent; color: inherit; border: 1px solid var(--cc-border, #e7e5e4); border-radius: 10px; padding: 7px 10px; }
+    .cc-mentor .cc-secondary:disabled { cursor: default; opacity: .55; }
     @media(max-width:760px){.cc-mentor-grid{grid-template-columns:1fr!important}.cc-mentor .cc-message{max-width:96%}}
   `;
 
@@ -84,7 +90,7 @@ export default function AICareerMentor() {
       <h1 style={{ fontSize: "clamp(25px,4vw,34px)", letterSpacing: "-.04em", margin: "0 0 8px", fontWeight: 750 }}>Career Mentor</h1>
       <p className="cc-muted" style={{ margin: 0, maxWidth: 680, lineHeight: 1.65 }}>Ask questions, add your own study or career documents, and get answers grounded in the material you choose.</p>
     </header>
-    {notice && <div role="status" style={{ ...panel, padding: "10px 13px", marginBottom: 14, fontSize: 13 }}>{notice}</div>}
+    {chatNotice && <div role="status" style={{ ...panel, padding: "10px 13px", marginBottom: 14, fontSize: 13 }}>{chatNotice}</div>}
     <div className="cc-mentor-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) 300px", gap: 16, alignItems: "start" }}>
       <div style={{ ...panel, overflow: "hidden" }}>
         <div style={{ padding: "13px 16px", borderBottom: "1px solid var(--cc-border, #e7e5e4)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -110,11 +116,20 @@ export default function AICareerMentor() {
       <aside style={{ display: "grid", gap: 14 }}>
         <div style={{ ...panel, padding: 16 }}>
           <strong style={{ fontSize: 14 }}>Your knowledge library</strong>
-          <p className="cc-muted" style={{ fontSize: 12, lineHeight: 1.55, margin: "6px 0 12px" }}>Upload text-based PDF or DOCX files. Documents are private to your account.</p>
-          <label className="cc-secondary" style={{ display: "block", textAlign: "center", padding: 11, fontSize: 13, cursor: "pointer", opacity: uploading ? .6 : 1 }}>
-            {uploading ? "Processing document…" : "+ Add PDF or DOCX"}
-            <input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" disabled={uploading} onChange={(event) => { uploadDocument(event.target.files?.[0]); event.target.value = ""; }} style={{ display: "none" }}/>
-          </label>
+          <p className="cc-muted" style={{ fontSize: 12, lineHeight: 1.55, margin: "6px 0 12px" }}>Upload a text-based PDF or DOCX up to 5 MB. Documents are private to your account.</p>
+          {canUpload ? <>
+            <label className="cc-muted" style={{ display: "flex", alignItems: "flex-start", gap: 7, fontSize: 12, marginBottom: 10 }}>
+              <input type="checkbox" checked={uploadConsent} onChange={(event) => setUploadConsent(event.target.checked)} />
+              I consent to AI processing of the documents I upload to my private library.
+            </label>
+            <button type="button" className="cc-secondary" disabled={!uploadConsent || uploading}
+              onClick={() => documentInput.current?.click()} style={{ width: "100%", padding: 11, fontSize: 13 }}>
+              {uploading ? "Processing document…" : "+ Add PDF or DOCX"}
+            </button>
+            <input ref={documentInput} type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              disabled={!uploadConsent || uploading} hidden onChange={(event) => { uploadDocument(event.target.files?.[0]); event.target.value = ""; }} />
+          </> : <p className="cc-muted" style={{ fontSize: 12 }}>Sign in with a student account to add documents.</p>}
+          {documentNotice && <p role="status" style={{ fontSize: 12, marginTop: 10 }}>{documentNotice}</p>}
           <div style={{ marginTop: 14, display: "grid", gap: 8 }}>
             {documents.length === 0 && <div className="cc-muted" style={{ fontSize: 12 }}>No documents uploaded yet.</div>}
             {documents.map((doc) => <div key={doc.id} style={{ border: "1px solid var(--cc-border, #e7e5e4)", borderRadius: 11, padding: 10 }}>
