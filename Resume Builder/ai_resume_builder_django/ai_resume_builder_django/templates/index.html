@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Resume Builder</title>
+  {% load static %}<link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">R</span>Resume Studio</div><span class="top-note">Independent project · Django</span></header>
+<main class="shell">
+  <section class="intro"><p class="eyebrow">YOUR CAREER, CLEARLY PRESENTED</p><h1>Build a resume that tells<br><span>your story.</span></h1><p class="intro-copy">Add your details, save your draft, and generate a clean, text-based PDF.</p></section>
+  <div class="workspace">
+    <aside class="sidebar"><div class="side-heading">MY RESUMES <button id="newResumeBtn" class="small-button">+ New</button></div><div id="resumeList" class="resume-list">Loading…</div><div class="side-tip"><strong>Starter version</strong><p>Resume editing and PDF generation are available. AI writing and ATS analysis are planned next.</p></div></aside>
+    <section class="editor">
+      <div class="editor-head"><div><p class="eyebrow">RESUME EDITOR</p><h2 id="editorTitle">New resume</h2></div><div class="actions"><button id="saveBtn" class="button secondary">Save draft</button><button id="pdfBtn" class="button primary">Generate PDF</button></div></div>
+      <div id="status" class="status" role="status"></div>
+      <form id="resumeForm">
+        <input type="hidden" id="resumeId">
+        <section class="form-section"><h3>Personal details</h3><div class="grid two">
+          <label>Full name<input id="full_name" placeholder="Alex Thomas"></label><label>Resume title<input id="title" placeholder="Data Analyst Resume"></label>
+          <label>Email<input id="email" type="email"></label><label>Phone<input id="phone"></label><label>Location<input id="location" placeholder="Kozhikode, Kerala"></label>
+          <label>LinkedIn URL<input id="linkedin" placeholder="https://linkedin.com/in/..."></label><label>GitHub URL<input id="github" placeholder="https://github.com/..."></label><label>Portfolio URL<input id="portfolio"></label>
+        </div></section>
+        <section class="form-section"><h3>Professional summary</h3><label class="full">Summary<textarea id="summary" rows="4" placeholder="A short, factual introduction about your background and goals."></textarea></label></section>
+        <section class="form-section"><div class="section-row"><h3>Education</h3><button type="button" class="text-button" data-add="education">+ Add education</button></div><div id="educationEntries" class="entries"></div></section>
+        <section class="form-section"><div class="section-row"><h3>Skills</h3><span class="hint">Separate with commas</span></div><label class="full">Skills<input id="skills" placeholder="Python, SQL, Excel, Power BI"></label></section>
+        <section class="form-section"><div class="section-row"><h3>Projects</h3><button type="button" class="text-button" data-add="projects">+ Add project</button></div><div id="projectEntries" class="entries"></div></section>
+        <section class="form-section"><div class="section-row"><h3>Experience & internships</h3><button type="button" class="text-button" data-add="experience">+ Add experience</button></div><div id="experienceEntries" class="entries"></div></section>
+        <section class="form-section"><div class="section-row"><h3>Certifications</h3><button type="button" class="text-button" data-add="certifications">+ Add certification</button></div><div id="certificationEntries" class="entries"></div></section>
+        <p class="form-footnote">Local SQLite storage. This starter does not yet include accounts or cloud backup.</p>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="{% static 'app.js' %}"></script>
+</body></html>
