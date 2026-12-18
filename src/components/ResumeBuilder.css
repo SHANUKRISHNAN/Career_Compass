@@ -1,0 +1,167 @@
+.resume-builder {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 16px;
+  color: var(--cc-text);
+  font-size: 14px;
+}
+
+.resume-builder-drafts,
+.resume-builder-editor {
+  min-width: 0;
+  background: var(--cc-card);
+  border: 1px solid var(--cc-border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.resume-builder h2 {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.resume-builder h3 {
+  font-size: 15px;
+}
+
+.resume-builder p {
+  color: var(--cc-muted);
+  font-size: 13px;
+}
+
+.resume-builder-drafts p {
+  margin-top: 8px;
+}
+
+.resume-builder-drafts ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin-top: 14px;
+}
+
+.resume-builder button {
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  background: var(--cc-soft);
+  color: inherit;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.resume-builder button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.resume-builder-drafts li button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.resume-builder-drafts li button span {
+  color: var(--cc-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.resume-builder-drafts li button[aria-pressed="true"] {
+  border-color: var(--cc-resume-accent);
+}
+
+.resume-builder-editor fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+.resume-builder-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.resume-builder-actions > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resume-builder button.resume-builder-primary {
+  background: var(--cc-resume-accent);
+  border-color: var(--cc-resume-accent);
+  color: var(--cc-resume-button-text);
+}
+
+.resume-builder .resume-builder-status {
+  margin-top: 12px;
+  color: var(--cc-text);
+}
+
+.resume-builder .resume-builder-status[role="alert"] {
+  color: var(--cc-resume-accent);
+}
+
+.resume-builder-section {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cc-border);
+}
+
+.resume-builder-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+
+.resume-builder-entry {
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.resume-builder-wide {
+  grid-column: 1 / -1;
+}
+
+.resume-builder label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+
+.resume-builder input,
+.resume-builder textarea {
+  min-width: 0;
+  width: 100%;
+  background: var(--cc-soft);
+  color: inherit;
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.resume-builder textarea {
+  resize: vertical;
+}
+
+@media (max-width: 740px) {
+  .resume-builder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-builder-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

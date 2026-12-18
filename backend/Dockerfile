@@ -7,6 +7,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
+    lmodern \
+    texlive-latex-extra \
+    texlive-luatex \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./requirements.txt

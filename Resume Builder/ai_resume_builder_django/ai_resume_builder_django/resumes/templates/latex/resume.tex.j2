@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\definecolor{rulegray}{gray}{0.72}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\color{rulegray}\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\urlstyle{same}
+\begin{document}
+{\LARGE\bfseries {{ full_name }}}\\[4pt]
+{% if email %}{{ email }}{% endif %}{% if phone %} \textbar{} {{ phone }}{% endif %}{% if location %} \textbar{} {{ location }}{% endif %}
+{% for link in links %} \textbar{} \href{ {{ link.url }} }{ {{ link.label }} }{% endfor %}
+
+{% if summary %}
+\section*{Professional Summary}
+{{ summary }}
+{% endif %}
+{% if experience %}
+\section*{Experience}
+{% for item in experience %}
+\textbf{ {{ item.get('role','') }} }{% if item.get('organization') %}\hfill {{ item.get('organization') }}{% endif %}\\
+{% if item.get('dates') %}{{ item.get('dates') }}\\{% endif %}
+{% if item.get('bullets') %}\begin{itemize}
+{% for bullet in item.get('bullets', []) %}\item {{ bullet }}
+{% endfor %}\end{itemize}
+{% elif item.get('description') %}{{ item.get('description') }}\\{% endif %}
+{% endfor %}
+{% endif %}
+{% if projects %}
+\section*{Projects}
+{% for item in projects %}
+\textbf{ {{ item.get('name','') }} }{% if item.get('dates') %}\hfill {{ item.get('dates') }}{% endif %}\\
+{% if item.get('technologies') %}\textit{Technologies: {{ item.get('technologies') }}}\\{% endif %}
+{% if item.get('bullets') %}\begin{itemize}
+{% for bullet in item.get('bullets', []) %}\item {{ bullet }}
+{% endfor %}\end{itemize}
+{% elif item.get('description') %}{{ item.get('description') }}\\{% endif %}
+{% endfor %}
+{% endif %}
+{% if education %}
+\section*{Education}
+{% for item in education %}
+\textbf{ {{ item.get('qualification','') }} }{% if item.get('institution') %}\hfill {{ item.get('institution') }}{% endif %}\\
+{% if item.get('field') %}{{ item.get('field') }}{% endif %}{% if item.get('dates') %}\hfill {{ item.get('dates') }}{% endif %}
+{% if item.get('grade') %}\\Grade: {{ item.get('grade') }}{% endif %}\\[3pt]
+{% endfor %}
+{% endif %}
+{% if skills %}
+\section*{Skills}
+{{ skills | join(', ') }}
+{% endif %}
+{% if certifications %}
+\section*{Certifications}
+\begin{itemize}
+{% for item in certifications %}\item \textbf{ {{ item.get('name','') }} }{% if item.get('issuer') %} -- {{ item.get('issuer') }}{% endif %}{% if item.get('date') %} ({{ item.get('date') }}){% endif %}
+{% endfor %}\end{itemize}
+{% endif %}
+\end{document}

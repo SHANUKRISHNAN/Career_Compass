@@ -57,7 +57,7 @@ export default function AIResumeAnalyzer() {
       </div>
 
       {authLoading ? <p style={muted}>Checking your account…</p> : !account ? (
-        <div role="status" style={{ marginTop: 16, padding: 13, borderRadius: 12, background: "#fff5df", color: "#825b19", fontSize: 13 }}>Sign in with your student account to use AI resume analysis. Your existing resume builder remains available above.</div>
+        <div role="status" style={{ marginTop: 16, padding: 13, borderRadius: 12, background: "#fff5df", color: "#825b19", fontSize: 13 }}>Sign in with your student account to use AI resume analysis.</div>
       ) : !canAnalyse ? (
         <div role="status" style={{ marginTop: 16, padding: 13, borderRadius: 12, background: "#fff5df", color: "#825b19", fontSize: 13 }}>AI resume analysis is available from student accounts. Switch to a student account to continue.</div>
       ) : (

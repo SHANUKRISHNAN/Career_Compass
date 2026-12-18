@@ -12,7 +12,7 @@ async function sendRequest(path, options = {}) {
   });
 }
 
-export async function apiRequest(path, options = {}) {
+async function request(path, options) {
   let response = await sendRequest(path, options);
   const skipRefresh = ["/api/v1/auth/login", "/api/v1/auth/signup", "/api/v1/auth/refresh", "/api/v1/auth/logout"].includes(path);
   if (response.status === 401 && !skipRefresh) {
@@ -32,7 +32,24 @@ export async function apiRequest(path, options = {}) {
     throw new Error(detail);
   }
 
+  return response;
+}
+
+export async function apiRequest(path, options = {}) {
+  const response = await request(path, options);
   return response.status === 204 ? null : response.json();
+}
+
+export async function generateResumePDF(resume) {
+  const response = await request("/api/v1/resume/pdf", {
+    method: "POST",
+    headers: { Accept: "application/pdf" },
+    body: JSON.stringify(resume),
+  });
+  if (response.headers.get("Content-Type")?.split(";")[0] !== "application/pdf") {
+    throw new Error("The server did not return a resume PDF.");
+  }
+  return response.blob();
 }
 
 export function checkBackendHealth() {

@@ -1,6 +1,6 @@
 # CareerCompass — Render backend deployment
 
-This repository includes a Render Blueprint at `render.yaml`. It creates the FastAPI API as a Python web service and uses the existing backend source under `backend/`.
+The Render Blueprint at `render.yaml` runs the FastAPI API as a Docker web service. The backend image includes LuaLaTeX for Resume Builder exports.
 
 ## 1. Push the project to GitHub
 
@@ -17,7 +17,7 @@ This repository includes a Render Blueprint at `render.yaml`. It creates the Fas
 4. Review the service settings before applying. The Blueprint uses the Free plan as a staging starting point; see the resource warning below before relying on RAG or candidate matching in production.
 5. Apply the Blueprint and wait for the first build and deploy to finish.
 
-The Blueprint sets the backend root directory to `backend`, pins Python to 3.12.10, installs `backend/requirements.txt`, starts Uvicorn on Render's `$PORT`, and checks `/api/v1/health/live`.
+The Blueprint builds `backend/Dockerfile`, starts Uvicorn on Render's `$PORT`, and checks `/api/v1/health/live`. Sync the Blueprint to apply the Docker runtime to an existing Blueprint-managed service.
 
 ## 3. Add the secrets in Render
 
