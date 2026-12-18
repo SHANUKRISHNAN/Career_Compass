@@ -75,6 +75,12 @@ API endpoints:
 
 The frontend's `VITE_API_BASE_URL` defaults to `http://localhost:8000`. Set it in `.env.local` if your API runs elsewhere.
 
+## Resume Builder
+
+Open **Resume Builder** in CareerCompass to create and reopen named drafts and generate a text-based PDF using the shared Resume Builder's LaTeX template. Drafts are saved in the current browser. **Generate PDF** saves the draft and sends its details to the CareerCompass API for on-demand rendering.
+
+For a native backend setup, install TeX Live or MiKTeX and put `lualatex` on the backend process's PATH. The template uses `geometry`, `lmodern`, `enumitem`, `titlesec`, `hyperref`, `xcolor` and `microtype`. The backend Docker image used by Compose and Render includes the compiler and packages.
+
 ## Run backend tests
 
 From the `backend` directory:
@@ -187,8 +193,7 @@ administration.
 
 ## Phase 3 — Gemini AI resume analysis
 
-Phase 3 adds an authenticated student-only resume analysis workflow while
-keeping the original in-browser resume builder and keyword checker intact.
+Students can upload an existing resume for AI analysis from the **AI resume review** panel on the Resume Builder page.
 
 ### Install and configure
 

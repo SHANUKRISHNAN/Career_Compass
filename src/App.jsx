@@ -6,6 +6,7 @@ import PlatformStatus from "./components/PlatformStatus.jsx";
 import AuthPanel from "./components/AuthPanel.jsx";
 import CompanyWorkspace from "./components/CompanyWorkspace.jsx";
 import AdminWorkspace from "./components/AdminWorkspace.jsx";
+import ResumeBuilder from "./components/ResumeBuilder.jsx";
 import AIResumeAnalyzer from "./components/AIResumeAnalyzer.jsx";
 import AICareerMentor from "./components/AICareerMentor.jsx";
 import EligibilityWorkspace from "./components/EligibilityWorkspace.jsx";
@@ -423,13 +424,6 @@ export default function App() {
   const [govtExamCat,setGovtExamCat]=useState("all");
   const [govtSearch,setGovtSearch]=useState("");
   const [jobCat,setJobCat]=useState("all");
-  const [resume,setResume]=useState({name:"",email:"",phone:"",dob:"",address:"",objective:"",edu:"",skills:"",expType:"fresher",experience:"",projects:"",achievements:"",languages:"",jd:""});
-  const [resumeSaved,setResumeSaved]=useState(false);
-  const [atsScore,setAtsScore]=useState(null);
-  const [atsMatched,setAtsMatched]=useState([]);
-  const [atsMissing,setAtsMissing]=useState([]);
-  const [resumeGenerated,setResumeGenerated]=useState(false);
-  const [generatingResume,setGeneratingResume]=useState(false);
 
   // ── Study Planner state (top-level so hooks rules are satisfied) ──────────
   const [planTab,setPlanTab]=useState("goals");
@@ -596,135 +590,6 @@ export default function App() {
     },350);
   };
 
-  // ── Resume download as txt ────────────────────────────────────────────────
-  const downloadResume=()=>{
-    const expLabel=resume.expType==="fresher"?"FRESHER":resume.expType==="internship"?"INTERNSHIP EXPERIENCE":"WORK EXPERIENCE";
-    const txt=`CAREER COMPASS — STUDENT RESUME\n${"=".repeat(50)}\nNAME: ${resume.name}\nEMAIL: ${resume.email}  |  PHONE: ${resume.phone}\nDOB: ${resume.dob}  |  ADDRESS: ${resume.address}\n\nCAREER OBJECTIVE\n${"-".repeat(30)}\n${resume.objective||"Not provided"}\n\nEDUCATION\n${"-".repeat(30)}\n${resume.edu}\n\nSKILLS\n${"-".repeat(30)}\n${resume.skills}\n\n${expLabel}\n${"-".repeat(30)}\n${resume.expType==="fresher"?"Fresher — seeking first opportunity.":resume.experience||"–"}\n\nPROJECTS\n${"-".repeat(30)}\n${resume.projects||"–"}\n\nACHIEVEMENTS\n${"-".repeat(30)}\n${resume.achievements}\n\nLANGUAGES\n${"-".repeat(30)}\n${resume.languages}\n\n${resume.jd?`TARGET JOB DESCRIPTION\n${"-".repeat(30)}\n${resume.jd}`:""}\n`;
-    const b=new Blob([txt],{type:"text/plain"});const u=URL.createObjectURL(b);
-    const a=document.createElement("a");a.href=u;a.download=`resume_${resume.name||"student"}.txt`;a.click();
-    setResumeSaved(true);
-  };
-
-  // ── ATS keyword extractor ────────────────────────────────────────────────
-  const escapeRTF=(str)=>{
-    if(!str)return"";
-    return String(str).replace(/\\/g,"\\\\").replace(/\{/g,"\\{").replace(/\}/g,"\\}").replace(/[\u0080-\uffff]/g,c=>`\\u${c.charCodeAt(0)}?`);
-  };
-
-  const extractKeywords=(jdText)=>{
-    if(!jdText)return[];
-    const SKILLS=new Set([
-      // Programming languages
-      "python","java","javascript","typescript","c","ruby","golang","swift","kotlin","php","scala","rust","dart","perl","bash","matlab","r",
-      // Web & frameworks
-      "html","css","react","angular","vue","nextjs","nodejs","express","django","flask","fastapi","spring","jquery","bootstrap","tailwind","redux","graphql","webpack","vite","sass",
-      // Mobile
-      "android","ios","flutter","reactnative","xamarin",
-      // Databases
-      "sql","mysql","postgresql","mongodb","sqlite","oracle","redis","firebase","cassandra","dynamodb","elasticsearch","nosql",
-      // Cloud & DevOps
-      "aws","azure","gcp","docker","kubernetes","jenkins","git","github","gitlab","linux","terraform","ansible","nginx","heroku","vercel","devops",
-      // Data / ML / AI
-      "machine learning","deep learning","nlp","computer vision","tensorflow","pytorch","keras","scikit-learn","pandas","numpy","matplotlib","tableau","powerbi","hadoop","spark","airflow","llm","langchain","data analysis","data science",
-      // Design
-      "figma","photoshop","illustrator","canva","ux","ui","wireframe","adobe","sketch",
-      // Office & tools
-      "excel","word","powerpoint","ms office","jira","confluence","notion","slack","trello","asana","postman","swagger","selenium","pytest","jest","cypress",
-      // Soft skills
-      "leadership","communication","teamwork","collaboration","problem solving","critical thinking","analytical","creativity","adaptability","time management","project management","presentation","negotiation","mentoring","research","documentation","multitasking","decision making","public speaking","attention to detail","interpersonal","planning","coordination",
-      // Domain
-      "finance","accounting","marketing","sales","operations","supply chain","logistics","healthcare","legal","business analysis","product management","customer service","content writing","seo","digital marketing","social media","auditing","investment","banking","insurance","pharmaceutical","manufacturing","civil","mechanical","electrical","electronics","telecommunications","cybersecurity","networking","encryption","testing","qa","automation","agile","scrum","kanban","microservices","api","blockchain","iot","embedded",
-    ]);
-    const text=jdText.toLowerCase().replace(/[^a-z0-9\s\+\#\.\-\/]/g," ");
-    const found=new Set();
-    // Multi-word skills first
-    SKILLS.forEach(skill=>{if(skill.includes(" ")&&text.includes(skill))found.add(skill);});
-    // Single word skills
-    text.split(/\s+/).forEach(w=>{const c=w.replace(/[^a-z0-9\+\#\.]/g,"");if(c.length>1&&SKILLS.has(c))found.add(c);});
-    // Uppercase abbreviations (AWS, SQL, API etc)
-    const abbrs=[...jdText.matchAll(/\b([A-Z]{2,8})\b/g)].map(m=>m[1].toLowerCase());
-    abbrs.forEach(a=>{if(SKILLS.has(a))found.add(a);});
-    return[...found].slice(0,40);
-  };
-
-  const generateATS=()=>{
-    setGeneratingResume(true);
-    setTimeout(()=>{
-      const jdKws=extractKeywords(resume.jd);
-      const resumeText=[resume.objective,resume.skills,resume.experience,resume.projects,resume.achievements,resume.edu].join(" ").toLowerCase();
-      const matched=jdKws.filter(kw=>resumeText.includes(kw));
-      const missing=jdKws.filter(kw=>!resumeText.includes(kw)).slice(0,12);
-      const score=jdKws.length>0?Math.min(98,Math.round((matched.length/jdKws.length)*100)):null;
-      setAtsScore(score);
-      setAtsMatched(matched);
-      setAtsMissing(missing);
-      setResumeGenerated(true);
-      setGeneratingResume(false);
-    },600);
-  };
-
-  const downloadResumeDOCX=()=>{
-    const expLabel=resume.expType==="fresher"?"Fresher (Seeking First Opportunity)":resume.expType==="internship"?"Internship Experience":"Work Experience";
-    const skillsArr=resume.skills.split(",").map(s=>s.trim()).filter(Boolean);
-    const jdKws=extractKeywords(resume.jd);
-    const resumeText=[resume.objective,resume.skills,resume.experience,resume.projects,resume.achievements].join(" ").toLowerCase();
-    const matchedKws=jdKws.filter(kw=>resumeText.includes(kw));
-
-    const e=escapeRTF;
-    const secHeader=(t)=>`\\pard\\sb200\\brdrb\\brdrs\\brdrw8\\brdrclr2 {\\f0\\fs22\\b\\cf2 ${e(t)}}\\par\\pard\\sb0`;
-    const bullet=(t)=>`\\pard\\sb40\\li360\\fi-240{\\f0\\fs20 \\bullet  ${e(t)}}\\par`;
-    const para=(t)=>`\\pard\\sb50{\\f0\\fs20 ${e(t)}}\\par`;
-
-    const expLines=resume.expType==="fresher"
-      ?[`Fresher — seeking first professional opportunity. Strong academic foundation with project experience.`]
-      :(resume.experience||"").split("\n").filter(Boolean);
-
-    const lines=[
-      "{\\rtf1\\ansi\\deff0",
-      "{\\fonttbl{\\f0 Calibri;}}",
-      "{\\colortbl ;\\red27\\green58\\blue107;\\red14\\green116\\blue161;\\red22\\green163\\blue74;}",
-      "\\paperw12240\\paperh15840\\margl1440\\margr1440\\margt1000\\margb1000",
-      // Header block
-      `\\pard\\qc\\sb60{\\f0\\fs52\\b\\cf1 ${e(resume.name||"Your Name")}}\\par`,
-      resume.objective?`\\pard\\qc\\sb40{\\f0\\fs20\\i\\cf2 ${e(resume.objective.slice(0,120)+"...")}}\\par`:"",
-      `\\pard\\qc\\sb40{\\f0\\fs18 ${[resume.phone,resume.email,resume.address,resume.dob].filter(Boolean).map(e).join("   |   ")}}\\par`,
-      `\\pard\\sb60\\brdrb\\brdrs\\brdrw20\\brdrclr1 \\par`,
-      // Objective
-      resume.objective?secHeader("CAREER OBJECTIVE")+para(resume.objective)+"\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par":"",
-      // Education
-      secHeader("EDUCATION"),
-      ...resume.edu.split("\n").filter(Boolean).map(l=>para(l)),
-      `\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`,
-      // Skills
-      skillsArr.length?secHeader("SKILLS")+`\\pard\\sb50{\\f0\\fs20 ${skillsArr.map(e).join("   \\u8226?   ")}}\\par\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`:"",
-      // Experience
-      secHeader(expLabel.toUpperCase()),
-      ...expLines.map(l=>l.trim().startsWith("-")||l.trim().startsWith("•")||l.trim().startsWith("*")?bullet(l.replace(/^[-•*]\s*/,"")): para(l)),
-      `\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`,
-      // Projects
-      resume.projects?secHeader("PROJECTS")+resume.projects.split("\n").filter(Boolean).map((l,i)=>{
-        const isBullet=l.trim().startsWith("-")||l.trim().startsWith("•")||l.trim().startsWith("*");
-        const isNum=/^\d+\./.test(l.trim());
-        return isBullet?bullet(l.replace(/^[-•*]\s*/,"")):isNum?`\\pard\\sb80\\li0{\\f0\\fs20\\b ${e(l)}}\\par`:para(l);
-      }).join("")+`\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`:"",
-      // Achievements
-      resume.achievements?secHeader("ACHIEVEMENTS & EXTRACURRICULARS")+resume.achievements.split("\n").filter(Boolean).map(l=>bullet(l.replace(/^[-•*]\s*/,""))).join("")+`\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`:"",
-      // Languages
-      resume.languages?secHeader("LANGUAGES")+para(resume.languages)+`\\pard\\sb60\\brdrb\\brdrs\\brdrw6\\brdrclr2 \\par`:"",
-      // ATS Keywords section
-      matchedKws.length?secHeader("CORE COMPETENCIES")+`\\pard\\sb50{\\f0\\fs20 ${matchedKws.map(k=>k.charAt(0).toUpperCase()+k.slice(1)).map(e).join("   |   ")}}\\par`:"",
-      "}"
-    ].filter(Boolean).join("\n");
-
-    const blob=new Blob([lines],{type:"application/rtf"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download=`ATS_Resume_${(resume.name||"Student").replace(/\s+/g,"_")}.rtf`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   // ── Derived data ──────────────────────────────────────────────────────────
   const abroadFields=useMemo(()=>["all",...new Set(ABROAD_DATA.map(a=>a.field))].sort(),[]);
   const abroadLevels=useMemo(()=>["all",...new Set(ABROAD_DATA.map(a=>a.program_level))].sort(),[]);
@@ -813,7 +678,7 @@ export default function App() {
     govtjobs:"Govt & Exams lists all major Indian entrance and recruitment exams across 9 categories — Engineering, Medical, UPSC, State PSC, Defence, Banking, Railways & SSC, Law & Judiciary, Teaching.",
     abroad:"Study Abroad shows 354+ international programmes. Filter by field and degree level. Each card shows skill match scores and estimated salary abroad.",
     jobs:"Job Market gives a view of demand by category, future scope and hiring trends across all career fields.",
-    resume:"Resume Builder creates an ATS-optimised resume. Fill your details, paste the job description, click Generate ATS Resume to see your match score. Download as RTF.",
+    resume:"Add your details and save your draft in this browser. Select Generate PDF to download your resume.",
     planner:"Study Planner has four tabs: Goals (study targets), Exam Countdown (days until exams), Schedule (weekly timetable), and Habits (streak tracking).",
     internship:"Courses & Internship — coming soon! Curated courses and internship opportunities matched to your career results.",
   };
@@ -889,7 +754,7 @@ export default function App() {
         <p style={{color:C.textSecondary,fontSize:"15px",lineHeight:1.75,maxWidth:"480px",
           margin:"0 0 28px",fontWeight:400}}>
           Take a skill assessment, explore 500+ career paths, compare roles,
-          check study abroad options and build your ATS resume — all built for Indian students.
+          check study abroad options and build your resume — all built for Indian students.
         </p>
 
         <div style={{display:"flex",gap:"10px",flexWrap:"wrap",marginBottom:"36px"}}>
@@ -938,7 +803,7 @@ export default function App() {
             {icon:"🏛",title:"Top Colleges",desc:"Ranked IITs, IIMs, AIIMS, NLUs & more",col:C.sky,sid:"colleges"},
             {icon:"💼",title:"Job Simulation",desc:"A real day in the life of 7 careers",col:C.teal,sid:"simulation"},
             {icon:"📉",title:"5-Year Forecast",desc:"AI & automation impact on every field",col:C.accent,sid:"jobmarket5"},
-            {icon:"📄",title:"Resume Builder",desc:"ATS-optimised resume with keyword scoring",col:C.mint,sid:"resume"},
+            {icon:"📄",title:"Resume Builder",desc:"Save drafts and generate a PDF resume",col:C.mint,sid:"resume"},
             {icon:"📅",title:"Study Planner",desc:"Goals, exam countdown, schedule & habits",col:C.mint,sid:"planner"},
             {icon:"📊",title:"My Results",desc:"All your test scores in one dashboard",col:C.gold,sid:"results"},
           ].map(({icon,title,desc,col,sid})=>(
@@ -1914,128 +1779,15 @@ export default function App() {
     </div>
   </div>);
 
-  // ── RESUME BUILDER ────────────────────────────────────────────────────────
-  const renderResume=()=>{
-    const EXP_TYPES=[{id:"fresher",label:"🎓 Fresher",desc:"No work experience"},{id:"internship",label:"📋 Internship",desc:"Done internship(s)"},{id:"experience",label:"💼 Experience",desc:"Have work experience"}];
-    return(<div>
-      <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Resume Builder</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"16px"}}>Fill your details and download an ATS-optimized resume</p>
+  const renderResume=()=>(
+    <div style={{"--cc-text":C.textPrimary,"--cc-muted":C.textSecondary,"--cc-card":C.card,
+      "--cc-panel":C.card,"--cc-soft":C.inputBg,"--cc-border":C.cardBorder,
+      "--cc-resume-accent":C.accent,"--cc-resume-button-text":isDark?C.bg:"#fff"}}>
+      <PageHeader title="Resume Builder" subtitle="Save drafts and download a text-based PDF resume." page="resume" color={C.accent}/>
+      <ResumeBuilder />
       <AIResumeAnalyzer />
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:"12px"}}>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.sky,marginBottom:"9px"}}>👤 Personal Information</div>
-          {[["name","Full Name","text"],["email","Email","email"],["phone","Phone","tel"],["dob","Date of Birth","date"],["address","City / Address","text"]].map(([k,l,t])=>(
-            <div key={k} style={{marginBottom:"8px"}}><div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"3px"}}>{l}</div><input type={t} value={resume[k]} onChange={e=>setResume(r=>({...r,[k]:e.target.value}))} style={st.input} placeholder={l}/></div>
-          ))}
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.accent,marginBottom:"6px"}}>🎯 Career Objective</div>
-          <div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"6px"}}>2–3 sentences: your goal, field and top strength</div>
-          <textarea value={resume.objective} onChange={e=>setResume(r=>({...r,objective:e.target.value}))} rows={5} placeholder="A motivated CS student seeking internship in software development to apply skills in Python and web development..." style={{...st.input,resize:"vertical"}}/>
-          <div style={{fontSize:"9px",color:C.textMuted,marginTop:"4px"}}>💡 Mention field, goal, and key strength</div>
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.teal,marginBottom:"9px"}}>🎓 Education & Skills</div>
-          <div style={{marginBottom:"8px"}}><div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"3px"}}>Education</div><textarea value={resume.edu} onChange={e=>setResume(r=>({...r,edu:e.target.value}))} rows={3} placeholder={"12th - CBSE - 92% (2024)\nB.Tech CSE - XYZ College - 2nd Year"} style={{...st.input,resize:"vertical"}}/></div>
-          <div style={{marginBottom:"8px"}}><div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"3px"}}>Skills (comma separated)</div><input value={resume.skills} onChange={e=>setResume(r=>({...r,skills:e.target.value}))} style={st.input} placeholder="Python, Communication, Leadership, MS Office"/></div>
-          <div><div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"3px"}}>Languages Known</div><input value={resume.languages} onChange={e=>setResume(r=>({...r,languages:e.target.value}))} style={st.input} placeholder="Malayalam, English, Hindi"/></div>
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.lavender,marginBottom:"9px"}}>💼 Experience</div>
-          <div style={{display:"flex",gap:"6px",marginBottom:"10px",flexWrap:"wrap"}}>
-            {EXP_TYPES.map(t=>(
-              <div key={t.id} onClick={()=>setResume(r=>({...r,expType:t.id}))} style={{flex:1,minWidth:"75px",padding:"7px 8px",borderRadius:"10px",cursor:"pointer",border:`1px solid ${resume.expType===t.id?C.lavender:C.cardBorder}`,background:resume.expType===t.id?`${C.lavender}18`:C.bg,textAlign:"center",transition:"all .15s"}}>
-        <PageHeader title="📄 Resume Builder" subtitle="Build an ATS-optimised resume and check your keyword match score." page="resume" color={C.accent}/>
-                <div style={{fontSize:"12px",marginBottom:"1px"}}>{t.label.split(" ")[0]}</div>
-                <div style={{fontSize:"9px",fontWeight:600,color:resume.expType===t.id?C.lavender:C.textSecondary}}>{t.label.split(" ").slice(1).join(" ")}</div>
-                <div style={{fontSize:"8px",color:C.textMuted,marginTop:"1px"}}>{t.desc}</div>
-              </div>
-            ))}
-          </div>
-          {resume.expType==="fresher"
-            ?<div style={{background:`${C.mint}10`,border:`1px solid ${C.mint}33`,borderRadius:"9px",padding:"9px 12px",fontSize:"11px",color:C.mint,textAlign:"center"}}>✓ Fresher — education, skills & projects will highlight your profile.</div>
-            :<><div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"3px"}}>{resume.expType==="internship"?"Internship Details":"Work Experience Details"}</div>
-              <textarea value={resume.experience} onChange={e=>setResume(r=>({...r,experience:e.target.value}))} rows={4} placeholder={resume.expType==="internship"?"e.g.\nSoftware Intern — XYZ Company (Jun–Aug 2024)\n• Built REST APIs using Python Flask":"e.g.\nJunior Developer — ABC Pvt Ltd\n• Developed web applications"} style={{...st.input,resize:"vertical"}}/></>}
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.sky,marginBottom:"6px"}}>🛠 Projects</div>
-          <div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"6px"}}>Personal, academic or open-source projects</div>
-          <textarea value={resume.projects} onChange={e=>setResume(r=>({...r,projects:e.target.value}))} rows={5} placeholder={"1. CareerCompass AI — Django + React\n   Tech: Python, Django, React, SQLite\n\n2. Attendance System — Python + MySQL"} style={{...st.input,resize:"vertical"}}/>
-          <div style={{fontSize:"9px",color:C.textMuted,marginTop:"4px"}}>💡 Include name, tech stack and impact</div>
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.gold,marginBottom:"6px"}}>🏆 Achievements & Extracurriculars</div>
-          <textarea value={resume.achievements} onChange={e=>setResume(r=>({...r,achievements:e.target.value}))} rows={4} placeholder="Sports captain, NSS, Hackathon winner, State-level debate..." style={{...st.input,resize:"vertical"}}/>
-        </div>
-        <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.gold,marginBottom:"6px"}}>📄 Target Job Description</div>
-          <div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"6px"}}>Paste the JD — used to generate ATS-optimized keywords</div>
-          <textarea value={resume.jd} onChange={e=>setResume(r=>({...r,jd:e.target.value}))} rows={6} placeholder="Looking for a software engineer with 0–2 yrs experience in Python, REST APIs..." style={{...st.input,resize:"vertical"}}/>
-        </div>
-      </div>
-      {/* ── Step 1: Generate ATS Resume ─────────────────────────── */}
-      <div style={{...st.card(`${C.lavender}44`),marginTop:"14px",background:`${C.lavender}08`}}>
-        <div style={{fontWeight:700,fontSize:"13px",color:C.lavender,marginBottom:"5px"}}>🧠 Step 1 — Generate ATS Resume</div>
-        <div style={{fontSize:"11px",color:C.textSecondary,marginBottom:"10px",lineHeight:1.6}}>
-          Click below to analyse your resume against the job description and generate an ATS-optimised version.
-          {resume.jd?"":(" — ")} {!resume.jd&&<span style={{color:C.gold}}>Paste a JD above for keyword matching</span>}
-        </div>
-        <button style={{...st.btn(C.lavender),opacity:generatingResume?0.6:1}} onClick={generateATS} disabled={generatingResume}>
-          {generatingResume?"⏳ Analysing...":"🧠 Generate ATS Resume"}
-        </button>
-      </div>
-
-      {/* ── ATS Score + Download ──────────────────────────────────── */}
-      {resumeGenerated&&(<div style={{...st.card(`${atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent}44`),marginTop:"8px",background:`${atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent}08`}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"8px",marginBottom:"10px"}}>
-          <div>
-            <div style={{fontWeight:700,fontSize:"13px"}}>
-              {resume.jd
-                ?<>ATS Score: <span style={{color:atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent,fontSize:"20px"}}>{atsScore}%</span></>
-                :"✓ Resume Generated (no JD — paste one for ATS score)"}
-            </div>
-            {resume.jd&&<div style={{fontSize:"10px",color:C.textSecondary,marginTop:"2px"}}>
-              {atsScore>=85?"Excellent — strong JD match":atsScore>=70?"Good — consider adding missing keywords":"Needs improvement — add missing keywords below"}
-            </div>}
-          </div>
-          {resume.jd&&atsScore!==null&&(
-            <div style={{width:"52px",height:"52px",borderRadius:"50%",background:`${atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent}22`,border:`3px solid ${atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-              <span style={{fontSize:"13px",fontWeight:800,color:atsScore>=85?C.mint:atsScore>=70?C.gold:C.accent}}>{atsScore}%</span>
-            </div>
-          )}
-        </div>
-
-        {/* Matched keywords */}
-        {atsMatched.length>0&&(<div style={{marginBottom:"8px"}}>
-          <div style={{fontSize:"10px",color:C.mint,fontWeight:600,marginBottom:"4px"}}>✓ Matched Keywords ({atsMatched.length})</div>
-          <div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>
-            {atsMatched.slice(0,20).map(kw=><span key={kw} style={{fontSize:"10px",padding:"2px 8px",borderRadius:"20px",background:`${C.mint}18`,color:C.mint}}>{kw}</span>)}
-          </div>
-        </div>)}
-
-        {/* Missing keywords */}
-        {atsMissing.length>0&&(<div style={{marginBottom:"10px"}}>
-          <div style={{fontSize:"10px",color:C.gold,fontWeight:600,marginBottom:"4px"}}>⚠ Add these to improve score ({atsMissing.length})</div>
-          <div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>
-            {atsMissing.map(kw=><span key={kw} style={{fontSize:"10px",padding:"2px 8px",borderRadius:"20px",background:`${C.gold}18`,color:C.gold}}>{kw}</span>)}
-          </div>
-        </div>)}
-
-        {/* Step 2: Download */}
-        <div style={{borderTop:`1.5px solid ${C.cardBorder}`,paddingTop:"10px",marginTop:"4px"}}>
-          <div style={{fontWeight:600,fontSize:"11px",marginBottom:"7px"}}>📄 Step 2 — Download Your Resume</div>
-          <div style={{display:"flex",gap:"8px",flexWrap:"wrap"}}>
-            <button style={st.btn(C.mint)} onClick={downloadResumeDOCX}>⬇ Download ATS Resume (.rtf)</button>
-            <button style={{...st.btnOut,fontSize:"12px"}} onClick={downloadResume}>⬇ Plain Text (.txt)</button>
-          </div>
-          <div style={{fontSize:"9px",color:C.textMuted,marginTop:"6px"}}>
-            .rtf opens in Microsoft Word, Google Docs and LibreOffice — ATS scanners read it perfectly
-          </div>
-        </div>
-      </div>)}
-    </div>);
-  };
-
+    </div>
+  );
 
   // ── STUDY PLANNER ────────────────────────────────────────────────────────
   const renderPlanner=()=>{
