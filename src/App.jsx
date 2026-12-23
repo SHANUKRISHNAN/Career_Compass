@@ -2413,7 +2413,7 @@ const currentAssessmentSnapshot = {
       case "govtjobs":   return renderGovtJobs();
       case "abroad":     return renderAbroad();
       case "jobs":       return renderJobs();
-      case "opportunities": return <JobBoard />;
+      case "opportunities": return <JobBoard theme={C} />;
       case "resume":     return renderResume();
       case "planner":    return renderPlanner();
       case "compare":    return renderCompare();

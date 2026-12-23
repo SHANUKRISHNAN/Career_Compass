@@ -1,15 +1,18 @@
-import os
-import httpx
+"""Company job publishing, external job search, and student applications."""
 
 from __future__ import annotations
-from typing import Any
-from pathlib import Path
+
 import re
-from fastapi import File, Form, UploadFile, Response
-from uuid import UUID, uuid4
+from pathlib import Path
+from typing import Any
 from urllib.parse import quote
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from uuid import UUID, uuid4
+
+import httpx
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
+
 from app.api.auth import require_user
+from app.core.config import settings
 from app.schemas.jobs import JobCreate, JobUpdate, ApplicationCreate, ApplicationStatusUpdate
 from app.services.supabase_auth import rest_select, rest_insert, rest_patch, rest_delete, storage_upload, storage_download, storage_delete
 from app.services.resume_parser import extract_resume_bytes, MAX_RESUME_BYTES
@@ -21,7 +24,7 @@ router = APIRouter(prefix="", tags=["Jobs and applications"])
 RESUME_BUCKET = "job-application-resumes"
 
 async def _profile(user: dict[str, Any]) -> dict[str, Any]:
-    rows = await rest_select("profiles", "select=id,role,full_name,email&id=eq." + user["id"], user["_access_token"])
+    rows = await rest_select("profiles", "select=id,role&id=eq." + user["id"], user["_access_token"])
     if not rows:
         raise HTTPException(status_code=403, detail="Your CareerCompass profile is not ready.")
     return rows[0]
@@ -72,23 +75,30 @@ async def search_external_jobs(
 ) -> list[dict[str, Any]]:
     await _student(user)
 
-    if not search.strip() or not location.strip():
+    search = search.strip()
+    location = location.strip()
+    if not search or not location:
         raise HTTPException(422, "Enter a job title and location.")
 
-    key = os.environ.get("JOOBLE_API_KEY")
+    key = settings.jooble_api_key.get_secret_value().strip()
     if not key:
-        raise HTTPException(503, "Jooble API key is missing.")
+        raise HTTPException(503, "External job search is currently unavailable.")
 
     try:
         async with httpx.AsyncClient(timeout=10) as client:
             response = await client.post(
                 f"https://in.jooble.org/api/{quote(key, safe='')}",
-                json={"keywords": search.strip(), "location": location.strip()},
+                json={"keywords": search, "location": location},
             )
             response.raise_for_status()
-            return response.json()["jobs"]
-    except (httpx.HTTPError, ValueError, KeyError):
-        raise HTTPException(502, "Could not load jobs from Jooble.") from None
+            payload = response.json()
+    except (httpx.HTTPError, ValueError):
+        raise HTTPException(502, "Could not load jobs from Jooble. Try again later.") from None
+
+    jobs = payload.get("jobs") if isinstance(payload, dict) else None
+    if not isinstance(jobs, list) or not all(isinstance(job, dict) for job in jobs):
+        raise HTTPException(502, "Jooble returned an invalid job list. Try again later.")
+    return jobs
 
 @router.get("/jobs/mine")
 async def my_jobs(user: dict[str, Any] = Depends(require_user)) -> list[dict[str, Any]]:

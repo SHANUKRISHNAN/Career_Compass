@@ -15,7 +15,7 @@ async function sendRequest(path, options = {}) {
 async function request(path, options) {
   let response = await sendRequest(path, options);
   const skipRefresh = ["/api/v1/auth/login", "/api/v1/auth/signup", "/api/v1/auth/refresh", "/api/v1/auth/logout"].includes(path);
-  if (response.status === 401 && !skipRefresh) {
+  if (response.status === 401 && !skipRefresh && !options?.signal?.aborted) {
     const refreshed = await sendRequest("/api/v1/auth/refresh", { method: "POST" });
     if (refreshed.ok) response = await sendRequest(path, options);
   }
@@ -79,17 +79,21 @@ export function evaluateJobEligibility(payload) {
 }
 
 
-export function browseJobs(filters = {}) {
+export function browseJobs(filters = {}, options) {
   const params = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => { if (value) params.set(key, value); });
-  return apiRequest(`/api/v1/jobs${params.size ? `?${params.toString()}` : ""}`);
+  return apiRequest(`/api/v1/jobs${params.size ? `?${params.toString()}` : ""}`, options);
+}
+export function searchExternalJobs({ search, location }, options) {
+  const params = new URLSearchParams({ search, location });
+  return apiRequest(`/api/v1/jobs/external?${params.toString()}`, options);
 }
 export function createJob(payload) { return apiRequest("/api/v1/jobs", { method: "POST", body: JSON.stringify(payload) }); }
 export function listCompanyJobs() { return apiRequest("/api/v1/jobs/mine"); }
 export function updateJob(jobId, payload) { return apiRequest(`/api/v1/jobs/${jobId}`, { method: "PATCH", body: JSON.stringify(payload) }); }
 export function deleteJob(jobId) { return apiRequest(`/api/v1/jobs/${jobId}`, { method: "DELETE" }); }
 export function applyToJob(jobId, payload) { return apiRequest(`/api/v1/jobs/${jobId}/apply`, { method: "POST", body: JSON.stringify(payload) }); }
-export function listMyApplications() { return apiRequest("/api/v1/applications/mine"); }
+export function listMyApplications(options) { return apiRequest("/api/v1/applications/mine", options); }
 export function listCompanyApplications() { return apiRequest("/api/v1/company/applications"); }
 export function updateApplication(applicationId, payload) { return apiRequest(`/api/v1/company/applications/${applicationId}`, { method: "PATCH", body: JSON.stringify(payload) }); }
 

@@ -6,12 +6,18 @@ service orchestration without requiring live Supabase credentials.
 from __future__ import annotations
 
 from collections.abc import Iterator
+import json
+from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
+from app.api import jobs as jobs_api
 from app.api.auth import require_user
+from app.core.config import Settings, settings
 from app.main import app
 
 STUDENT = {
@@ -51,6 +57,66 @@ def _job_payload(**overrides: Any) -> dict[str, Any]:
         "salary_max": 400000,
         **overrides,
     }
+
+
+@pytest.fixture
+def external_job_search(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def fake_select(table, query, token):
+        assert table == "profiles"
+        assert query == "select=id,role&id=eq." + STUDENT["id"]
+        assert token == STUDENT["_access_token"]
+        return [{"role": "student"}]
+
+    _set_user(STUDENT)
+    monkeypatch.setattr(jobs_api, "rest_select", fake_select)
+
+
+def test_external_jobs_use_jooble_key_from_dotenv(client, monkeypatch, tmp_path: Path, external_job_search):
+    monkeypatch.delenv("JOOBLE_API_KEY", raising=False)
+    env_file = tmp_path / ".env"
+    env_file.write_text("JOOBLE_API_KEY=india-test-key\n", encoding="utf-8")
+    monkeypatch.setattr(settings, "jooble_api_key", Settings(_env_file=env_file).jooble_api_key)
+    listings = [{"id": 1, "title": "Developer", "link": "https://in.jooble.org/jdp/1"}]
+
+    def jooble(request):
+        assert request.method == "POST"
+        assert str(request.url) == "https://in.jooble.org/api/india-test-key"
+        assert json.loads(request.content) == {"keywords": "C++ Developer", "location": "Kochi"}
+        return httpx.Response(200, json={"jobs": listings})
+
+    async_client = httpx.AsyncClient
+    monkeypatch.setattr(jobs_api.httpx, "AsyncClient", lambda **kwargs: async_client(transport=httpx.MockTransport(jooble), **kwargs))
+    response = client.get("/api/v1/jobs/external", params={"search": "  C++ Developer ", "location": " Kochi "})
+
+    assert response.status_code == 200
+    assert response.json() == listings
+
+
+@pytest.mark.parametrize(("status_code", "payload", "expected"), [
+    (200, {"jobs": []}, 200),
+    (200, {"jobs": None}, 502),
+    (200, {"jobs": ["invalid listing"]}, 502),
+    (429, {"error": "Rate limit"}, 502),
+])
+def test_external_jobs_handle_jooble_responses(client, monkeypatch, external_job_search, status_code, payload, expected):
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr("india-test-key"))
+    transport = httpx.MockTransport(lambda request: httpx.Response(status_code, json=payload))
+    async_client = httpx.AsyncClient
+    monkeypatch.setattr(jobs_api.httpx, "AsyncClient", lambda **kwargs: async_client(transport=transport, **kwargs))
+
+    response = client.get("/api/v1/jobs/external", params={"search": "Developer", "location": "Kochi"})
+
+    assert response.status_code == expected
+    if expected == 200:
+        assert response.json() == []
+    else:
+        assert "Jooble" in response.json()["detail"]
+
+
+def test_external_jobs_report_missing_configuration_and_blank_search(client, monkeypatch, external_job_search):
+    monkeypatch.setattr(settings, "jooble_api_key", SecretStr(" "))
+    assert client.get("/api/v1/jobs/external", params={"search": " ", "location": "Kochi"}).status_code == 422
+    assert client.get("/api/v1/jobs/external", params={"search": "Developer", "location": "Kochi"}).status_code == 503
 
 
 def test_verified_recruiter_can_create_published_job(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
