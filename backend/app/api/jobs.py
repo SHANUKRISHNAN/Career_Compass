@@ -1,4 +1,6 @@
-"""Company job publishing and student applications."""
+import os
+import httpx
+
 from __future__ import annotations
 from typing import Any
 from pathlib import Path
@@ -61,6 +63,32 @@ async def browse_jobs(
     if employment_type:
         query += "&employment_type=eq." + employment_type
     return await rest_select("jobs", query, user["_access_token"])
+
+@router.get("/jobs/external")
+async def search_external_jobs(
+    search: str = Query(min_length=1, max_length=100),
+    location: str = Query(min_length=1, max_length=120),
+    user: dict[str, Any] = Depends(require_user),
+) -> list[dict[str, Any]]:
+    await _student(user)
+
+    if not search.strip() or not location.strip():
+        raise HTTPException(422, "Enter a job title and location.")
+
+    key = os.environ.get("JOOBLE_API_KEY")
+    if not key:
+        raise HTTPException(503, "Jooble API key is missing.")
+
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            response = await client.post(
+                f"https://in.jooble.org/api/{quote(key, safe='')}",
+                json={"keywords": search.strip(), "location": location.strip()},
+            )
+            response.raise_for_status()
+            return response.json()["jobs"]
+    except (httpx.HTTPError, ValueError, KeyError):
+        raise HTTPException(502, "Could not load jobs from Jooble.") from None
 
 @router.get("/jobs/mine")
 async def my_jobs(user: dict[str, Any] = Depends(require_user)) -> list[dict[str, Any]]:
