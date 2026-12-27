@@ -1,0 +1,13 @@
+INFO:     127.0.0.1:59353 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59354 - "GET /static/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59355 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59356 - "GET /api/resumes/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63266 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63266 - "GET /static/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51596 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51596 - "GET /api/resumes/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51596 - "GET /api/resumes/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63266 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54819 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /api/resumes/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET /api/resumes/ HTTP/1.1" 200 OK
