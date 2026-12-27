@@ -31,6 +31,9 @@ const LIGHT_THEME = {
   navBg:"#fffdfb", inputBg:"#f8f6f2", isDark:false,
 };
 
+const DEFAULT_FONT_SIZE = 15;
+const MIN_FONT_SIZE = 12;
+const MAX_FONT_SIZE = 20;
 
 const CATEGORIES = [...new Set(CAREER_DATA.map(c=>c.Category))].sort();
 
@@ -285,7 +288,7 @@ const GOVT_EXAMS = [
   ]},
 ];
 
-const Badge=({text,col})=>(<span style={{fontSize:"10px",padding:"2px 8px",borderRadius:"20px",background:`${col}20`,color:col,fontWeight:600}}>{text}</span>);
+const Badge=({text,col})=>(<span style={{fontSize:"0.625rem",padding:"2px 8px",borderRadius:"20px",background:`${col}20`,color:col,fontWeight:600}}>{text}</span>);
 const splitPipe=v=>v?String(v).split("|").map(s=>s.trim()).filter(Boolean):[];
 const splitSemi=v=>v?String(v).split(";").map(s=>s.trim()).filter(Boolean):[];
 
@@ -297,7 +300,7 @@ export default function App() {
   const [mentorOpenedFor, setMentorOpenedFor] = useState(null);
   const [session,setSession]=useState("home");
   const [isDark,setIsDark]=useState(false);
-  const [fontSize,setFontSize]=useState(15); // base font size px
+  const [fontSize,setFontSize]=useState(DEFAULT_FONT_SIZE);
   // Apply theme globally
   const C = isDark ? DARK_THEME : LIGHT_THEME;
   // Theme-aware heading colors (computed after C is assigned)
@@ -341,24 +344,24 @@ export default function App() {
       borderRadius:"18px",padding:"20px",marginBottom:"14px",
       boxShadow:isDark?"none":"0 1px 4px rgba(0,0,0,0.06)"}),
     btn:(col=C.accent)=>({background:col,color:"#fff",border:"none",
-      borderRadius:"12px",padding:"11px 22px",fontSize:"13.5px",fontWeight:700,
+      borderRadius:"12px",padding:"11px 22px",fontSize:"0.84375rem",fontWeight:700,
       cursor:"pointer",fontFamily:"inherit",letterSpacing:"0.01em",
       boxShadow:`0 2px 10px ${col}44`,transition:"all 0.18s ease"}),
     btnOut:{background:"transparent",color:C.textSecondary,
       border:`1.5px solid ${C.cardBorder}`,borderRadius:"12px",
-      padding:"9px 18px",fontSize:"13px",cursor:"pointer",
+      padding:"9px 18px",fontSize:"0.8125rem",cursor:"pointer",
       fontFamily:"inherit",fontWeight:500,transition:"all 0.18s ease"},
     tag:(on,col=C.accent)=>({padding:"6px 14px",borderRadius:"20px",
-      fontSize:"12px",cursor:"pointer",
+      fontSize:"0.75rem",cursor:"pointer",
       border:`1.5px solid ${on?col:C.cardBorder}`,
       background:on?`${col}18`:"transparent",
       color:on?col:C.textSecondary,
       fontWeight:on?700:500,fontFamily:"inherit",letterSpacing:"0.01em"}),
     input:{background:C.inputBg||C.bg,border:`1.5px solid ${C.cardBorder}`,
       borderRadius:"12px",padding:"10px 14px",color:C.textPrimary,
-      fontSize:"14px",width:"100%",outline:"none",fontFamily:"inherit"},
+      fontSize:"0.875rem",width:"100%",outline:"none",fontFamily:"inherit"},
     navBtn:{background:"transparent",border:"none",padding:"6px 10px",
-      fontSize:"11px",cursor:"pointer",fontFamily:"inherit",
+      fontSize:"0.6875rem",cursor:"pointer",fontFamily:"inherit",
       whiteSpace:"nowrap",color:C.textSecondary},
   };
   const PBar=({pct,col=C.accent})=>(
@@ -691,15 +694,15 @@ export default function App() {
         <button onClick={()=>setOpen(o=>!o)}
           style={{background:C.card,border:`1px solid ${C.sky}`,color:C.sky,
             borderRadius:"50%",width:"30px",height:"30px",cursor:"pointer",
-            fontSize:"14px",fontWeight:700,lineHeight:"28px",padding:0,flexShrink:0}}>ℹ</button>
+            fontSize:"0.875rem",fontWeight:700,lineHeight:"28px",padding:0,flexShrink:0}}>ℹ</button>
         {open&&<div onClick={()=>setOpen(false)}
           style={{position:"fixed",inset:0,zIndex:200,background:"rgba(0,0,0,0.6)",
             display:"flex",alignItems:"center",justifyContent:"center",padding:"20px"}}>
           <div onClick={e=>e.stopPropagation()}
             style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"16px",
               padding:"24px",maxWidth:"480px",width:"100%"}}>
-            <div style={{fontWeight:700,fontSize:"16px",color:C.textPrimary,marginBottom:"12px"}}>ℹ️ About this page</div>
-            <p style={{color:C.textSecondary,lineHeight:1.7,margin:0,fontSize:"14px"}}>{info}</p>
+            <div style={{fontWeight:700,fontSize:"1rem",color:C.textPrimary,marginBottom:"12px"}}>ℹ️ About this page</div>
+            <p style={{color:C.textSecondary,lineHeight:1.7,margin:0,fontSize:"0.875rem"}}>{info}</p>
             <button onClick={()=>setOpen(false)}
               style={{marginTop:"16px",background:C.accent,color:"#fff",border:"none",
                 borderRadius:"8px",padding:"8px 20px",cursor:"pointer",fontWeight:600}}>Got it</button>
@@ -713,15 +716,15 @@ export default function App() {
     <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",
       marginBottom:"28px",gap:"12px",paddingBottom:"20px",borderBottom:`1.5px solid ${C.cardBorder}`}}>
       <div style={{flex:1,minWidth:0}}>
-        <h1 style={{margin:0,fontSize:"24px",fontWeight:800,color:color||headingPrimary,
+        <h1 style={{margin:0,fontSize:"1.5rem",fontWeight:800,color:color||headingPrimary,
           lineHeight:1.2,letterSpacing:"-0.02em"}}>{title}</h1>
-        {subtitle&&<p style={{margin:"6px 0 0",color:C.textSecondary,fontSize:"14px",
+        {subtitle&&<p style={{margin:"6px 0 0",color:C.textSecondary,fontSize:"0.875rem",
           lineHeight:1.6,maxWidth:"520px"}}>{subtitle}</p>}
       </div>
       <div style={{display:"flex",gap:"8px",alignItems:"center",flexShrink:0,marginTop:"2px"}}>
         <button onClick={()=>setSession("home")}
           style={{background:C.card,border:`1.5px solid ${C.cardBorder}`,color:C.textMuted,
-            borderRadius:"10px",padding:"7px 12px",cursor:"pointer",fontSize:"13px",fontWeight:500}}>🧭</button>
+            borderRadius:"10px",padding:"7px 12px",cursor:"pointer",fontSize:"0.8125rem",fontWeight:500}}>🧭</button>
         <InfoButton page={page}/>
       </div>
     </div>
@@ -737,12 +740,12 @@ export default function App() {
             background:`${C.accent}12`,border:`1.5px solid ${C.accent}28`,
             borderRadius:"100px",padding:"5px 14px"}}>
             <span style={{width:"6px",height:"6px",borderRadius:"50%",background:C.accent,display:"inline-block",flexShrink:0}}/>
-            <span style={{color:C.accent,fontSize:"11px",fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase"}}>India's Career Discovery Platform</span>
+            <span style={{color:C.accent,fontSize:"0.6875rem",fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase"}}>India's Career Discovery Platform</span>
           </div>
           <InfoButton page="home"/>
         </div>
 
-        <h1 style={{fontSize:"clamp(26px,5vw,44px)",fontWeight:800,lineHeight:1.12,
+        <h1 style={{fontSize:"clamp(1.625rem, calc(5vw * var(--cc-text-scale, 1)), 2.75rem)",fontWeight:800,lineHeight:1.12,
           letterSpacing:"-0.03em",color:headingPrimary,margin:"0 0 10px",maxWidth:"560px"}}>
           Know yourself.<br/>
           <span style={{background:`linear-gradient(135deg,${C.accent} 0%,${C.lavender} 100%)`,
@@ -751,7 +754,7 @@ export default function App() {
           </span>
         </h1>
 
-        <p style={{color:C.textSecondary,fontSize:"15px",lineHeight:1.75,maxWidth:"480px",
+        <p style={{color:C.textSecondary,fontSize:"0.9375rem",lineHeight:1.75,maxWidth:"480px",
           margin:"0 0 28px",fontWeight:400}}>
           Take a skill assessment, explore 500+ career paths, compare roles,
           check study abroad options and build your resume — all built for Indian students.
@@ -761,14 +764,14 @@ export default function App() {
           <button onClick={()=>{setSession("assessment");setStep(-1);}}
             style={{background:`linear-gradient(135deg,${C.accent},${C.lavender})`,
               color:"#fff",border:"none",borderRadius:"12px",padding:"13px 26px",
-              fontSize:"14px",fontWeight:700,cursor:"pointer",letterSpacing:"0.01em",
+              fontSize:"0.875rem",fontWeight:700,cursor:"pointer",letterSpacing:"0.01em",
               boxShadow:`0 4px 20px ${C.accent}44`,transition:"all 0.18s ease"}}>
             Take Career Test →
           </button>
           <button onClick={()=>{setSession("coursetest");setCourseStep(-1);}}
             style={{background:"transparent",color:C.textPrimary,
               border:`1.5px solid ${C.cardBorder}`,borderRadius:"12px",padding:"13px 24px",
-              fontSize:"14px",fontWeight:600,cursor:"pointer",transition:"all 0.18s ease"}}>
+              fontSize:"0.875rem",fontWeight:600,cursor:"pointer",transition:"all 0.18s ease"}}>
             Study Abroad Test
           </button>
         </div>
@@ -777,9 +780,9 @@ export default function App() {
         <div style={{display:"flex",gap:"28px",flexWrap:"wrap",paddingTop:"4px"}}>
           {[["500+","Career roles",C.sky],["350+","Abroad programmes",C.lavender],["15","Skill modules",C.teal],["10","Exam categories",C.gold]].map(([num,label,col])=>(
             <div key={label} style={{borderLeft:`3px solid ${col}`,paddingLeft:"12px"}}>
-              <div style={{fontSize:"22px",fontWeight:800,color:headingPrimary,
+              <div style={{fontSize:"1.375rem",fontWeight:800,color:headingPrimary,
                 letterSpacing:"-0.02em",lineHeight:1}}>{num}</div>
-              <div style={{fontSize:"12px",color:C.textMuted,marginTop:"3px",fontWeight:500}}>{label}</div>
+              <div style={{fontSize:"0.75rem",color:C.textMuted,marginTop:"3px",fontWeight:500}}>{label}</div>
             </div>
           ))}
         </div>
@@ -790,7 +793,7 @@ export default function App() {
 
       {/* ── What you can do ───────────────────────────────────────── */}
       <div style={{marginBottom:"10px"}}>
-        <h2 style={{fontSize:"13px",fontWeight:700,color:C.textMuted,letterSpacing:"0.08em",
+        <h2 style={{fontSize:"0.8125rem",fontWeight:700,color:C.textMuted,letterSpacing:"0.08em",
           textTransform:"uppercase",margin:"0 0 16px"}}>Everything in one place</h2>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(200px,1fr))",gap:"10px"}}>
           {[
@@ -811,10 +814,10 @@ export default function App() {
               style={{background:C.card,border:`1.5px solid ${C.cardBorder}`,borderRadius:"16px",
                 padding:"16px",cursor:"pointer",transition:"all 0.18s ease",
                 boxShadow:isDark?"none":"0 1px 4px rgba(0,0,0,0.05)"}}>
-              <div style={{fontSize:"22px",marginBottom:"10px",lineHeight:1}}>{icon}</div>
-              <div style={{fontWeight:700,fontSize:"13.5px",color:headingPrimary,
+              <div style={{fontSize:"1.375rem",marginBottom:"10px",lineHeight:1}}>{icon}</div>
+              <div style={{fontWeight:700,fontSize:"0.84375rem",color:headingPrimary,
                 marginBottom:"5px",letterSpacing:"-0.01em"}}>{title}</div>
-              <div style={{color:C.textMuted,fontSize:"12px",lineHeight:1.55}}>{desc}</div>
+              <div style={{color:C.textMuted,fontSize:"0.75rem",lineHeight:1.55}}>{desc}</div>
               <div style={{marginTop:"12px",height:"2px",borderRadius:"2px",
                 background:`linear-gradient(90deg,${col},${col}44)`,width:"40px"}}/>
             </div>
@@ -850,12 +853,12 @@ export default function App() {
         background:`${accentCol}12`,border:`1.5px solid ${accentCol}28`,
         borderRadius:"100px",padding:"4px 12px",marginBottom:"14px"}}>
         <span style={{width:"5px",height:"5px",borderRadius:"50%",background:accentCol,display:"inline-block"}}/>
-        <span style={{color:accentCol,fontSize:"10px",fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase"}}>Step 1 of 2 — {typeLabel}</span>
+        <span style={{color:accentCol,fontSize:"0.625rem",fontWeight:700,letterSpacing:"0.07em",textTransform:"uppercase"}}>Step 1 of 2 — {typeLabel}</span>
       </div>
-      <h2 style={{fontSize:"22px",fontWeight:800,margin:"0 0 8px",color:headingPrimary,letterSpacing:"-0.02em"}}>
+      <h2 style={{fontSize:"1.375rem",fontWeight:800,margin:"0 0 8px",color:headingPrimary,letterSpacing:"-0.02em"}}>
         Which field interests you?
       </h2>
-      <p style={{color:C.textSecondary,fontSize:"13px",marginBottom:"20px",lineHeight:1.65}}>
+      <p style={{color:C.textSecondary,fontSize:"0.8125rem",marginBottom:"20px",lineHeight:1.65}}>
         Pick a field to focus your results. Or skip to explore all {isCourse?"350+ programmes":"500+ careers"}.
       </p>
       <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"18px"}}>
@@ -867,7 +870,7 @@ export default function App() {
       </div>
       {fieldFilter!=="all"&&(
         <div style={{...st.card(`${accentCol}44`),marginBottom:"14px",background:`${accentCol}10`,padding:"10px 14px"}}>
-          <div style={{fontSize:"12px",color:accentCol,fontWeight:600}}>
+          <div style={{fontSize:"0.75rem",color:accentCol,fontWeight:600}}>
             ✓ Filtered: Results will only show from <strong>{fieldFilter}</strong>
           </div>
         </div>
@@ -885,9 +888,9 @@ export default function App() {
     </div>);
 
     if(curStep===0)return(<div>
-      <div style={{fontSize:"10px",letterSpacing:"2px",color:accentCol,textTransform:"uppercase",marginBottom:"6px"}}>Step 1 of 5 — {typeLabel}</div>
-      <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 6px"}}>Your Hobbies</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"16px"}}>Select all you genuinely enjoy.</p>
+      <div style={{fontSize:"0.625rem",letterSpacing:"2px",color:accentCol,textTransform:"uppercase",marginBottom:"6px"}}>Step 1 of 5 — {typeLabel}</div>
+      <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 6px"}}>Your Hobbies</h2>
+      <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"16px"}}>Select all you genuinely enjoy.</p>
       <PBar pct={pct} col={accentCol}/>
       <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"16px"}}>
         {HOBBY_OPTIONS.map(h=><button key={h} style={st.tag(hobbies.includes(h),accentCol)} onClick={()=>setHobbies(p=>p.includes(h)?p.filter(x=>x!==h):[...p,h])}>{h}</button>)}
@@ -896,8 +899,8 @@ export default function App() {
     </div>);
 
     if(curStep===1)return(<div>
-      <div style={{fontSize:"10px",letterSpacing:"2px",color:C.teal,textTransform:"uppercase",marginBottom:"6px"}}>Step 2 of 5 — {typeLabel}</div>
-      <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 6px"}}>Favourite Subjects</h2>
+      <div style={{fontSize:"0.625rem",letterSpacing:"2px",color:C.teal,textTransform:"uppercase",marginBottom:"6px"}}>Step 2 of 5 — {typeLabel}</div>
+      <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 6px"}}>Favourite Subjects</h2>
       <PBar pct={pct} col={C.teal}/>
       <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"16px"}}>
         {SUBJECT_OPTIONS.map(s=><button key={s} style={st.tag(subjects.includes(s),C.teal)} onClick={()=>setSubjects(p=>p.includes(s)?p.filter(x=>x!==s):[...p,s])}>{s}</button>)}
@@ -906,13 +909,13 @@ export default function App() {
     </div>);
 
     if(curStep===2)return(<div>
-      <div style={{fontSize:"10px",letterSpacing:"2px",color:C.lavender,textTransform:"uppercase",marginBottom:"6px"}}>Step 3 of 5 — {typeLabel}</div>
-      <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 6px"}}>Academic Marks</h2>
+      <div style={{fontSize:"0.625rem",letterSpacing:"2px",color:C.lavender,textTransform:"uppercase",marginBottom:"6px"}}>Step 3 of 5 — {typeLabel}</div>
+      <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 6px"}}>Academic Marks</h2>
       <PBar pct={pct} col={C.lavender}/>
       <div style={st.card()}>
         {[["math","Mathematics",C.sky],["science","Science",C.teal],["lang","Languages",C.lavender],["social","Social Studies",C.gold],["cs","Computer Science",C.accent]].map(([k,l,col])=>(
           <div key={k} style={{marginBottom:"14px"}}>
-            <div style={{display:"flex",justifyContent:"space-between",marginBottom:"4px"}}><span style={{fontSize:"12px"}}>{l}</span><span style={{fontSize:"12px",fontWeight:600,color:col}}>{grades[k]}%</span></div>
+            <div style={{display:"flex",justifyContent:"space-between",marginBottom:"4px"}}><span style={{fontSize:"0.75rem"}}>{l}</span><span style={{fontSize:"0.75rem",fontWeight:600,color:col}}>{grades[k]}%</span></div>
             <input type="range" min="0" max="100" step="1" value={grades[k]} onChange={e=>setGrades(g=>({...g,[k]:+e.target.value}))} style={{width:"100%",accentColor:col}}/>
           </div>
         ))}
@@ -921,15 +924,15 @@ export default function App() {
     </div>);
 
     if(curStep===3)return(<div>
-      <div style={{fontSize:"10px",letterSpacing:"2px",color:C.gold,textTransform:"uppercase",marginBottom:"6px"}}>Step 4 of 5 — {typeLabel}</div>
-      <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 6px"}}>Skill Assessments</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"16px"}}>5 modules · 5 questions each · ~10 min</p>
+      <div style={{fontSize:"0.625rem",letterSpacing:"2px",color:C.gold,textTransform:"uppercase",marginBottom:"6px"}}>Step 4 of 5 — {typeLabel}</div>
+      <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 6px"}}>Skill Assessments</h2>
+      <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"16px"}}>5 modules · 5 questions each · ~10 min</p>
       <PBar pct={pct} col={C.gold}/>
       <div style={{display:"flex",flexDirection:"column",gap:"7px",marginBottom:"16px"}}>
         {ASSESSMENT_MODULES.map((m,i)=>(
           <div key={m.id} style={{...st.card(m.color),display:"flex",alignItems:"center",gap:"10px",padding:"11px 14px",borderLeft:`3px solid ${m.color}`,marginBottom:0}}>
-            <div style={{width:"26px",height:"26px",borderRadius:"50%",background:`${m.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"11px",fontWeight:700,color:m.color,flexShrink:0}}>{i+1}</div>
-            <div><div style={{fontWeight:600,fontSize:"12px"}}>{m.title}</div><div style={{color:C.textSecondary,fontSize:"10px"}}>{m.subtitle}</div></div>
+            <div style={{width:"26px",height:"26px",borderRadius:"50%",background:`${m.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6875rem",fontWeight:700,color:m.color,flexShrink:0}}>{i+1}</div>
+            <div><div style={{fontWeight:600,fontSize:"0.75rem"}}>{m.title}</div><div style={{color:C.textSecondary,fontSize:"0.625rem"}}>{m.subtitle}</div></div>
           </div>
         ))}
       </div>
@@ -966,12 +969,12 @@ export default function App() {
       return(<div>
         <PageHeader title={isCourse?"📚 Course Test":"🧠 Career Test"} subtitle={`Answer honestly — there's no right or wrong here, just what suits you.`} page={isCourse?"coursetest":"assessment"} color={C.sky}/>
         <div style={{display:"flex",justifyContent:"space-between",marginBottom:"5px"}}>
-          <div style={{fontSize:"10px",letterSpacing:"2px",textTransform:"uppercase",color:mod.color}}>{mod.title}</div>
-          <div style={{fontSize:"10px",color:C.textSecondary}}>M{curModIdx+1}/5 · Q{curQIdx+1}/5</div>
+          <div style={{fontSize:"0.625rem",letterSpacing:"2px",textTransform:"uppercase",color:mod.color}}>{mod.title}</div>
+          <div style={{fontSize:"0.625rem",color:C.textSecondary}}>M{curModIdx+1}/5 · Q{curQIdx+1}/5</div>
         </div>
         <PBar pct={pct} col={mod.color}/>
         <div style={{...st.card(mod.color+"55"),borderLeft:`3px solid ${mod.color}`,marginBottom:"12px"}}>
-          <div style={{fontSize:"14px",fontWeight:600,lineHeight:1.5}}>{q.q}</div>
+          <div style={{fontSize:"0.875rem",fontWeight:600,lineHeight:1.5}}>{q.q}</div>
         </div>
         <div>
           {q.opts.map((opt,i)=>{
@@ -981,7 +984,7 @@ export default function App() {
             const border=sel?`1px solid ${mod.color}`:`1px solid ${C.cardBorder}`;
             const col=sel?mod.color:C.textPrimary;
             return(<button key={i} disabled={!!answered} onClick={()=>handleAns(i)}
-              style={{background:bg,border,borderRadius:"12px",padding:"11px 14px",fontSize:"13px",color:col,cursor:answered?"default":"pointer",textAlign:"left",fontFamily:"inherit",width:"100%",marginBottom:"7px"}}>
+              style={{background:bg,border,borderRadius:"12px",padding:"11px 14px",fontSize:"0.8125rem",color:col,cursor:answered?"default":"pointer",textAlign:"left",fontFamily:"inherit",width:"100%",marginBottom:"7px"}}>
               <span style={{opacity:0.4,marginRight:"8px"}}>{["A","B","C","D"][i]}.</span>{opt}
             </button>);
           })}
@@ -1002,11 +1005,11 @@ export default function App() {
       const top3=doneResults.slice(0,3);
       return(<div>
         <div style={{textAlign:"center",padding:"14px 0 10px"}}>
-          <div style={{fontSize:"36px",marginBottom:"6px"}}>{isCourse?"✈":"🎯"}</div>
-          <h2 style={{fontSize:"18px",fontWeight:700,margin:"0 0 4px"}}>{typeLabel} Completed!</h2>
-          <p style={{color:C.textSecondary,fontSize:"12px",margin:"0 0 6px"}}>You have already completed this test.</p>
+          <div style={{fontSize:"2.25rem",marginBottom:"6px"}}>{isCourse?"✈":"🎯"}</div>
+          <h2 style={{fontSize:"1.125rem",fontWeight:700,margin:"0 0 4px"}}>{typeLabel} Completed!</h2>
+          <p style={{color:C.textSecondary,fontSize:"0.75rem",margin:"0 0 6px"}}>You have already completed this test.</p>
           {(isCourse?courseFieldFilter:careerFieldFilter)!=="all"&&(
-            <div style={{display:"inline-block",fontSize:"10px",padding:"3px 10px",borderRadius:"20px",background:`${accentCol}20`,color:accentCol,marginBottom:"8px"}}>
+            <div style={{display:"inline-block",fontSize:"0.625rem",padding:"3px 10px",borderRadius:"20px",background:`${accentCol}20`,color:accentCol,marginBottom:"8px"}}>
               🎯 Filtered: {isCourse?courseFieldFilter:careerFieldFilter}
             </div>
           )}
@@ -1015,14 +1018,14 @@ export default function App() {
         <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:"5px",marginBottom:"14px"}}>
           {[["Analytical",doneScores.analytical||0,C.sky],["Numerical",doneScores.numeric||0,C.teal],["Verbal",doneScores.verbal||0,C.lavender],["Creative",doneScores.creative||0,C.accent],["Social",doneScores.social||0,C.mint]].map(([l,v,c])=>(
             <div key={l} style={{background:C.card,border:`1px solid ${c}44`,borderRadius:"10px",padding:"8px 4px",textAlign:"center"}}>
-              <div style={{fontSize:"14px",fontWeight:700,color:c}}>{v}%</div>
-              <div style={{fontSize:"8px",color:C.textSecondary,marginTop:"1px"}}>{l}</div>
+              <div style={{fontSize:"0.875rem",fontWeight:700,color:c}}>{v}%</div>
+              <div style={{fontSize:"0.5rem",color:C.textSecondary,marginTop:"1px"}}>{l}</div>
             </div>
           ))}
         </div>
         {/* Top 3 quick view */}
         <div style={{...st.card(),marginBottom:"14px"}}>
-          <div style={{fontWeight:600,fontSize:"11px",marginBottom:"8px",color:col}}>Top 3 Matches</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"8px",color:col}}>Top 3 Matches</div>
           {top3.map((item,i)=>{
             const name=isCourse?item.degree_name:item.Career_name;
             const sub=isCourse?`${item.major||""} · ${item.field||""}`:`${item.Category} · ${item.salary_range_india||""}`;
@@ -1030,12 +1033,12 @@ export default function App() {
             const meta=!isCourse&&(CAT_META[item.Category]||{color:col,icon:"◉"});
             return(
               <div key={i} style={{display:"flex",alignItems:"center",gap:"8px",padding:"7px 0",borderBottom:i<2?`1px solid ${C.cardBorder}`:"none"}}>
-                <div style={{width:"20px",height:"20px",borderRadius:"50%",background:`${col}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"9px",fontWeight:700,color:col,flexShrink:0}}>{i+1}</div>
+                <div style={{width:"20px",height:"20px",borderRadius:"50%",background:`${col}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.5625rem",fontWeight:700,color:col,flexShrink:0}}>{i+1}</div>
                 <div style={{flex:1,minWidth:0}}>
-                  <div style={{fontWeight:600,fontSize:"11px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{name}</div>
-                  <div style={{fontSize:"9px",color:C.textSecondary,marginTop:"1px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sub}</div>
+                  <div style={{fontWeight:600,fontSize:"0.6875rem",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{name}</div>
+                  <div style={{fontSize:"0.5625rem",color:C.textSecondary,marginTop:"1px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sub}</div>
                 </div>
-                <div style={{fontSize:"14px",fontWeight:700,color:col,flexShrink:0}}>{match}%</div>
+                <div style={{fontSize:"0.875rem",fontWeight:700,color:col,flexShrink:0}}>{match}%</div>
               </div>
             );
           })}
@@ -1061,9 +1064,9 @@ export default function App() {
     if(!hasCareer&&!hasCourse)return(
       <div style={{textAlign:"center",padding:"60px 20px"}}>
         <PageHeader title="📊 My Results" subtitle="Your career and course test results, combined when you've done both." page="results" color={C.mint}/>
-        <div style={{fontSize:"44px",marginBottom:"12px"}}>📊</div>
-        <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 8px"}}>No Tests Completed Yet</h2>
-        <p style={{color:C.textSecondary,fontSize:"13px",maxWidth:"360px",margin:"0 auto 20px",lineHeight:1.7}}>Complete the Career Assessment or Course Test to see your results here.</p>
+        <div style={{fontSize:"2.75rem",marginBottom:"12px"}}>📊</div>
+        <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 8px"}}>No Tests Completed Yet</h2>
+        <p style={{color:C.textSecondary,fontSize:"0.8125rem",maxWidth:"360px",margin:"0 auto 20px",lineHeight:1.7}}>Complete the Career Assessment or Course Test to see your results here.</p>
         <div style={{display:"flex",gap:"10px",justifyContent:"center",flexWrap:"wrap"}}>
           <button style={st.btn()} onClick={()=>{setSession("assessment");setStep(-1);}}>Career Assessment →</button>
           <button style={st.btn(C.teal)} onClick={()=>{setSession("coursetest");setCourseStep(-1);}}>Course Test →</button>
@@ -1077,7 +1080,7 @@ export default function App() {
       {/* Sub-tabs */}
       <div style={{display:"flex",gap:"0",marginBottom:"18px",background:C.bg,borderRadius:"12px",padding:"3px",border:`1px solid ${C.cardBorder}`}}>
         {[["career","💼 Career Results",hasCareer],["course","✈ Course Results",hasCourse]].map(([id,label,has])=>(
-          <button key={id} onClick={()=>has?setResultsTab(id):null} style={{flex:1,padding:"9px",fontSize:"12px",fontWeight:resultsTab===id?600:400,color:resultsTab===id?C.textPrimary:has?C.textSecondary:C.textMuted,background:resultsTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:has?"pointer":"default",fontFamily:"inherit",opacity:has?1:0.5}}>
+          <button key={id} onClick={()=>has?setResultsTab(id):null} style={{flex:1,padding:"9px",fontSize:"0.75rem",fontWeight:resultsTab===id?600:400,color:resultsTab===id?C.textPrimary:has?C.textSecondary:C.textMuted,background:resultsTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:has?"pointer":"default",fontFamily:"inherit",opacity:has?1:0.5}}>
             {label}{!has&&" (not done)"}
           </button>
         ))}
@@ -1109,52 +1112,52 @@ export default function App() {
         return(<div>
           {/* Mode + filter badges */}
           <div style={{display:"flex",gap:"6px",flexWrap:"wrap",marginBottom:"12px",alignItems:"center"}}>
-            <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:`${modeCol}18`,border:`1px solid ${modeCol}44`,borderRadius:"20px",padding:"4px 12px",fontSize:"10px",color:modeCol,fontWeight:600}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:`${modeCol}18`,border:`1px solid ${modeCol}44`,borderRadius:"20px",padding:"4px 12px",fontSize:"0.625rem",color:modeCol,fontWeight:600}}>
               {hasAdv?"🧠 Combined Basic + Advanced":"📊 Basic Test Only"}
               {!hasAdv&&<span style={{color:C.textMuted,fontWeight:400}}>— take advanced for better accuracy</span>}
             </div>
             {careerFieldFilter!=="all"&&(
-              <div style={{display:"inline-flex",alignItems:"center",gap:"4px",background:`${C.gold}18`,border:`1px solid ${C.gold}44`,borderRadius:"20px",padding:"4px 10px",fontSize:"10px",color:C.gold,fontWeight:600}}>
+              <div style={{display:"inline-flex",alignItems:"center",gap:"4px",background:`${C.gold}18`,border:`1px solid ${C.gold}44`,borderRadius:"20px",padding:"4px 10px",fontSize:"0.625rem",color:C.gold,fontWeight:600}}>
                 🎯 {careerFieldFilter}
               </div>
             )}
           </div>
           {/* Score bars */}
           <div style={{...st.card(),marginBottom:"12px"}}>
-            <div style={{fontWeight:600,fontSize:"11px",marginBottom:"8px"}}>Skill Scores — Basic Test</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"8px"}}>Skill Scores — Basic Test</div>
             {ASSESSMENT_MODULES.map(m=>(<div key={m.id} style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"7px"}}>
-              <div style={{width:"70px",fontSize:"10px",color:C.textSecondary,flexShrink:0}}>{m.title.split(" ")[0]}</div>
+              <div style={{width:"70px",fontSize:"0.625rem",color:C.textSecondary,flexShrink:0}}>{m.title.split(" ")[0]}</div>
               <div style={{flex:1,height:"5px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}><div style={{height:"100%",width:`${scores[m.id]||0}%`,background:m.color,borderRadius:"3px"}}/></div>
-              <div style={{width:"28px",fontSize:"10px",fontWeight:600,color:m.color,textAlign:"right"}}>{scores[m.id]||0}%</div>
+              <div style={{width:"28px",fontSize:"0.625rem",fontWeight:600,color:m.color,textAlign:"right"}}>{scores[m.id]||0}%</div>
             </div>))}
             {hasAdv&&(<>
-              <div style={{fontWeight:600,fontSize:"11px",marginBottom:"8px",marginTop:"10px",color:C.lavender}}>Top Cognitive Traits — Advanced</div>
+              <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"8px",marginTop:"10px",color:C.lavender}}>Top Cognitive Traits — Advanced</div>
               {Object.entries(advCareerTraits).slice(0,5).map(([trait,score])=>(
                 <div key={trait} style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"6px"}}>
-                  <div style={{width:"70px",fontSize:"10px",color:C.textSecondary,flexShrink:0,textTransform:"capitalize"}}>{trait}</div>
+                  <div style={{width:"70px",fontSize:"0.625rem",color:C.textSecondary,flexShrink:0,textTransform:"capitalize"}}>{trait}</div>
                   <div style={{flex:1,height:"4px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}><div style={{height:"100%",width:`${score}%`,background:C.lavender,borderRadius:"3px"}}/></div>
-                  <div style={{width:"28px",fontSize:"10px",fontWeight:600,color:C.lavender,textAlign:"right"}}>{score}%</div>
+                  <div style={{width:"28px",fontSize:"0.625rem",fontWeight:600,color:C.lavender,textAlign:"right"}}>{score}%</div>
                 </div>
               ))}
             </>)}
           </div>
           {/* Career list */}
-          <div style={{fontWeight:600,fontSize:"12px",marginBottom:"8px",color:modeCol}}>
+          <div style={{fontWeight:600,fontSize:"0.75rem",marginBottom:"8px",color:modeCol}}>
             Top Career Matches — {modeLabel}
           </div>
           {combined.slice(0,10).map(career=>{
             const meta=CAT_META[career.Category]||{color:C.textMuted,icon:"◉"};
             return(<div key={career.id} style={{...st.card(meta.color+"44"),display:"flex",alignItems:"center",gap:"10px",borderLeft:`3px solid ${meta.color}`,cursor:"pointer",marginBottom:"7px",padding:"11px 14px"}}
               onClick={()=>navTo("pathway",career.Career_name)}>
-              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${meta.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"11px",flexShrink:0}}>{meta.icon}</div>
+              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${meta.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6875rem",flexShrink:0}}>{meta.icon}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:"12px"}}>{career.Career_name}</div>
-                <div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{career.Category} · {career.salary_range_india||"–"}</div>
-                {hasAdv&&career.advMatch&&<div style={{fontSize:"9px",color:C.textMuted,marginTop:"1px"}}>Basic {career.match}% · Adv {career.advMatch}%</div>}
+                <div style={{fontWeight:600,fontSize:"0.75rem"}}>{career.Career_name}</div>
+                <div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{career.Category} · {career.salary_range_india||"–"}</div>
+                {hasAdv&&career.advMatch&&<div style={{fontSize:"0.5625rem",color:C.textMuted,marginTop:"1px"}}>Basic {career.match}% · Adv {career.advMatch}%</div>}
               </div>
               <div style={{textAlign:"right",flexShrink:0}}>
-                <div style={{fontSize:"17px",fontWeight:700,color:hasAdv?C.lavender:meta.color}}>{career[scoreKey]}%</div>
-                <div style={{fontSize:"9px",color:C.textMuted}}>tap → pathway</div>
+                <div style={{fontSize:"1.0625rem",fontWeight:700,color:hasAdv?C.lavender:meta.color}}>{career[scoreKey]}%</div>
+                <div style={{fontSize:"0.5625rem",color:C.textMuted}}>tap → pathway</div>
               </div>
             </div>);
           })}
@@ -1195,34 +1198,34 @@ export default function App() {
         const modeCol=hasAdv?C.lavender:C.teal;
         return(<div>
           <div style={{display:"flex",gap:"6px",flexWrap:"wrap",marginBottom:"12px",alignItems:"center"}}>
-            <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:`${modeCol}18`,border:`1px solid ${modeCol}44`,borderRadius:"20px",padding:"4px 12px",fontSize:"10px",color:modeCol,fontWeight:600}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:"6px",background:`${modeCol}18`,border:`1px solid ${modeCol}44`,borderRadius:"20px",padding:"4px 12px",fontSize:"0.625rem",color:modeCol,fontWeight:600}}>
               {hasAdv?"🧠 Combined Basic + Advanced":"📊 Basic Test Only"}
               {!hasAdv&&<span style={{color:C.textMuted,fontWeight:400}}>— take advanced for better accuracy</span>}
             </div>
             {courseFieldFilter!=="all"&&(
-              <div style={{display:"inline-flex",alignItems:"center",gap:"4px",background:`${C.teal}18`,border:`1px solid ${C.teal}44`,borderRadius:"20px",padding:"4px 10px",fontSize:"10px",color:C.teal,fontWeight:600}}>
+              <div style={{display:"inline-flex",alignItems:"center",gap:"4px",background:`${C.teal}18`,border:`1px solid ${C.teal}44`,borderRadius:"20px",padding:"4px 10px",fontSize:"0.625rem",color:C.teal,fontWeight:600}}>
                 🎯 {courseFieldFilter}
               </div>
             )}
           </div>
           {hasAdv&&(<div style={{...st.card(),marginBottom:"12px"}}>
-            <div style={{fontWeight:600,fontSize:"11px",marginBottom:"8px",color:C.lavender}}>Top Cognitive Traits — Advanced</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"8px",color:C.lavender}}>Top Cognitive Traits — Advanced</div>
             {Object.entries(advCourseTraits).slice(0,5).map(([trait,score])=>(
               <div key={trait} style={{display:"flex",alignItems:"center",gap:"8px",marginBottom:"6px"}}>
-                <div style={{width:"70px",fontSize:"10px",color:C.textSecondary,flexShrink:0,textTransform:"capitalize"}}>{trait}</div>
+                <div style={{width:"70px",fontSize:"0.625rem",color:C.textSecondary,flexShrink:0,textTransform:"capitalize"}}>{trait}</div>
                 <div style={{flex:1,height:"4px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}><div style={{height:"100%",width:`${score}%`,background:C.lavender,borderRadius:"3px"}}/></div>
-                <div style={{width:"28px",fontSize:"10px",fontWeight:600,color:C.lavender,textAlign:"right"}}>{score}%</div>
+                <div style={{width:"28px",fontSize:"0.625rem",fontWeight:600,color:C.lavender,textAlign:"right"}}>{score}%</div>
               </div>
             ))}
           </div>)}
           {/* Score radar mini chart */}
           <div style={{...st.card(),marginBottom:"12px"}}>
-            <div style={{fontWeight:600,fontSize:"11px",marginBottom:"10px"}}>Skill Scores — Course Test</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"10px"}}>Skill Scores — Course Test</div>
             {[["Analytical",courseScores.analytical||0,C.sky],["Numerical",courseScores.numeric||0,C.teal],["Verbal",courseScores.verbal||0,C.lavender],["Creative",courseScores.creative||0,C.accent],["Social",courseScores.social||0,C.mint]].map(([l,v,c])=>(
               <div key={l} style={{marginBottom:"8px"}}>
                 <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
-                  <span style={{fontSize:"11px",color:C.textSecondary}}>{l}</span>
-                  <span style={{fontSize:"11px",fontWeight:700,color:c}}>{v}%</span>
+                  <span style={{fontSize:"0.6875rem",color:C.textSecondary}}>{l}</span>
+                  <span style={{fontSize:"0.6875rem",fontWeight:700,color:c}}>{v}%</span>
                 </div>
                 <div style={{height:"7px",background:C.bg,borderRadius:"4px",overflow:"hidden",position:"relative"}}>
                   <div style={{height:"100%",width:`${v}%`,background:`linear-gradient(90deg,${c}88,${c})`,borderRadius:"4px",transition:"width .6s"}}/>
@@ -1261,8 +1264,8 @@ export default function App() {
                       <div key={i} style={{background:C.bg,borderRadius:"8px",padding:"6px 8px",display:"flex",alignItems:"center",gap:"5px"}}>
                         <div style={{width:"8px",height:"8px",borderRadius:"50%",background:cols[i],flexShrink:0}}/>
                         <div>
-                          <div style={{fontSize:"9px",color:C.textSecondary}}>{labels[i]}</div>
-                          <div style={{fontSize:"12px",fontWeight:700,color:cols[i]}}>{v}%</div>
+                          <div style={{fontSize:"0.5625rem",color:C.textSecondary}}>{labels[i]}</div>
+                          <div style={{fontSize:"0.75rem",fontWeight:700,color:cols[i]}}>{v}%</div>
                         </div>
                       </div>
                     ))}
@@ -1272,24 +1275,24 @@ export default function App() {
             })()}
           </div>
 
-          <div style={{fontWeight:600,fontSize:"12px",marginBottom:"8px",color:modeCol}}>
+          <div style={{fontWeight:600,fontSize:"0.75rem",marginBottom:"8px",color:modeCol}}>
             Top Study Abroad Matches — {modeLabel}
           </div>
           {combined.slice(0,10).map((prog,i)=>(
             <div key={i} style={{...st.card(`${modeCol}44`),display:"flex",alignItems:"center",gap:"10px",borderLeft:`3px solid ${modeCol}`,cursor:"pointer",marginBottom:"7px",padding:"11px 14px"}}
               onClick={()=>setSession("abroad")}>
-              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${modeCol}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"11px",flexShrink:0}}>✈</div>
+              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${modeCol}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6875rem",flexShrink:0}}>✈</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:"12px"}}>{prog.degree_name}</div>
-                <div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{prog.major} · {prog.field} · {prog.program_level}</div>
+                <div style={{fontWeight:600,fontSize:"0.75rem"}}>{prog.degree_name}</div>
+                <div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{prog.major} · {prog.field} · {prog.program_level}</div>
                 <div style={{display:"flex",gap:"8px",marginTop:"2px"}}>
-                  <span style={{fontSize:"10px",color:C.mint,fontWeight:600}}>{prog.estimated_salary}</span>
-                  {hasAdv&&prog.advMatch&&<span style={{fontSize:"9px",color:C.textMuted}}>Basic {prog.match}% · Adv {prog.advMatch}%</span>}
+                  <span style={{fontSize:"0.625rem",color:C.mint,fontWeight:600}}>{prog.estimated_salary}</span>
+                  {hasAdv&&prog.advMatch&&<span style={{fontSize:"0.5625rem",color:C.textMuted}}>Basic {prog.match}% · Adv {prog.advMatch}%</span>}
                 </div>
               </div>
               <div style={{textAlign:"right",flexShrink:0}}>
-                <div style={{fontSize:"17px",fontWeight:700,color:modeCol}}>{prog[scoreKey]}%</div>
-                <div style={{fontSize:"9px",color:C.textMuted}}>tap → abroad</div>
+                <div style={{fontSize:"1.0625rem",fontWeight:700,color:modeCol}}>{prog[scoreKey]}%</div>
+                <div style={{fontSize:"0.5625rem",color:C.textMuted}}>tap → abroad</div>
               </div>
             </div>
           ))}
@@ -1311,9 +1314,9 @@ export default function App() {
     if(!hasAdvCareer&&!hasAdvCourse)return(
       <div style={{textAlign:"center",padding:"60px 20px"}}>
         <PageHeader title="⭐ Advanced Analysis Results" subtitle="Deep skill-based matches from your Advanced Analysis." page="advresults" color={C.lavender}/>
-        <div style={{fontSize:"44px",marginBottom:"12px"}}>🧠</div>
-        <h2 style={{fontSize:"20px",fontWeight:700,margin:"0 0 8px"}}>Advanced Analysis Not Done</h2>
-        <p style={{color:C.textSecondary,fontSize:"13px",maxWidth:"360px",margin:"0 auto 20px",lineHeight:1.7}}>Complete the Advanced Analysis to get a deeper, more accurate career and course match.</p>
+        <div style={{fontSize:"2.75rem",marginBottom:"12px"}}>🧠</div>
+        <h2 style={{fontSize:"1.25rem",fontWeight:700,margin:"0 0 8px"}}>Advanced Analysis Not Done</h2>
+        <p style={{color:C.textSecondary,fontSize:"0.8125rem",maxWidth:"360px",margin:"0 auto 20px",lineHeight:1.7}}>Complete the Advanced Analysis to get a deeper, more accurate career and course match.</p>
         <button style={st.btn(C.lavender)} onClick={()=>setSession("advanced")}>Start Advanced Analysis →</button>
       </div>
     );
@@ -1345,13 +1348,13 @@ export default function App() {
     };
 
     return(<div>
-      <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Advanced Analysis Results</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"14px"}}>Cognitive & personality-based career and course matches</p>
+      <h2 style={{fontSize:"1.1875rem",fontWeight:700,marginBottom:"4px"}}>Advanced Analysis Results</h2>
+      <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"14px"}}>Cognitive & personality-based career and course matches</p>
 
       {/* Sub-tabs */}
       <div style={{display:"flex",gap:"0",marginBottom:"18px",background:C.bg,borderRadius:"12px",padding:"3px",border:`1px solid ${C.cardBorder}`}}>
         {[["career","💼 Career Results",hasAdvCareer],["course","✈ Course Results",hasAdvCourse]].map(([id,label,has])=>(
-          <button key={id} onClick={()=>has?setAdvResultsTab(id):null} style={{flex:1,padding:"9px",fontSize:"12px",fontWeight:advResultsTab===id?600:400,color:advResultsTab===id?C.textPrimary:has?C.textSecondary:C.textMuted,background:advResultsTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:has?"pointer":"default",fontFamily:"inherit",opacity:has?1:0.5}}>
+          <button key={id} onClick={()=>has?setAdvResultsTab(id):null} style={{flex:1,padding:"9px",fontSize:"0.75rem",fontWeight:advResultsTab===id?600:400,color:advResultsTab===id?C.textPrimary:has?C.textSecondary:C.textMuted,background:advResultsTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:has?"pointer":"default",fontFamily:"inherit",opacity:has?1:0.5}}>
             {label}{!has&&" (not done)"}
           </button>
         ))}
@@ -1364,19 +1367,19 @@ export default function App() {
         </div>
       ):(
         <div>
-          <div style={{fontWeight:600,fontSize:"13px",marginBottom:"8px"}}>Top Career Matches — Advanced Score</div>
+          <div style={{fontWeight:600,fontSize:"0.8125rem",marginBottom:"8px"}}>Top Career Matches — Advanced Score</div>
           {advCareerResults.slice(0,10).map(career=>{
             const meta=CAT_META[career.Category]||{color:C.textMuted,icon:"◉"};
             return(<div key={career.id} style={{...st.card(meta.color+"44"),display:"flex",alignItems:"center",gap:"10px",borderLeft:`3px solid ${meta.color}`,cursor:"pointer",marginBottom:"8px",padding:"12px 15px"}}
               onClick={()=>navTo("pathway",career.Career_name)}>
-              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${meta.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"11px",flexShrink:0}}>{meta.icon}</div>
+              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${meta.color}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6875rem",flexShrink:0}}>{meta.icon}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:"12px"}}>{career.Career_name}</div>
-                <div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{career.Category} · {career.salary_range_india||"–"}</div>
+                <div style={{fontWeight:600,fontSize:"0.75rem"}}>{career.Career_name}</div>
+                <div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{career.Category} · {career.salary_range_india||"–"}</div>
               </div>
               <div style={{textAlign:"right",flexShrink:0}}>
-                <div style={{fontSize:"17px",fontWeight:700,color:meta.color}}>{career.advMatch}%</div>
-                <div style={{fontSize:"9px",color:C.textMuted}}>tap → pathway</div>
+                <div style={{fontSize:"1.0625rem",fontWeight:700,color:meta.color}}>{career.advMatch}%</div>
+                <div style={{fontSize:"0.5625rem",color:C.textMuted}}>tap → pathway</div>
               </div>
             </div>);
           })}
@@ -1394,19 +1397,19 @@ export default function App() {
         </div>
       ):(
         <div>
-          <div style={{fontWeight:600,fontSize:"13px",marginBottom:"8px"}}>Top Study Abroad Matches — Advanced Score</div>
+          <div style={{fontWeight:600,fontSize:"0.8125rem",marginBottom:"8px"}}>Top Study Abroad Matches — Advanced Score</div>
           {advCourseResults.slice(0,10).map((prog,i)=>(
             <div key={i} style={{...st.card(`${C.lavender}44`),display:"flex",alignItems:"center",gap:"10px",borderLeft:`3px solid ${C.lavender}`,cursor:"pointer",marginBottom:"8px",padding:"12px 15px"}}
               onClick={()=>setSession("abroad")}>
-              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${C.lavender}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"11px",flexShrink:0}}>✈</div>
+              <div style={{width:"24px",height:"24px",borderRadius:"50%",background:`${C.lavender}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.6875rem",flexShrink:0}}>✈</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:"12px"}}>{prog.degree_name}</div>
-                <div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{prog.major} · {prog.field} · {prog.program_level}</div>
-                <div style={{fontSize:"10px",color:C.mint,marginTop:"1px",fontWeight:600}}>{prog.estimated_salary}</div>
+                <div style={{fontWeight:600,fontSize:"0.75rem"}}>{prog.degree_name}</div>
+                <div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{prog.major} · {prog.field} · {prog.program_level}</div>
+                <div style={{fontSize:"0.625rem",color:C.mint,marginTop:"1px",fontWeight:600}}>{prog.estimated_salary}</div>
               </div>
               <div style={{textAlign:"right",flexShrink:0}}>
-                <div style={{fontSize:"17px",fontWeight:700,color:C.lavender}}>{prog.advMatch}%</div>
-                <div style={{fontSize:"9px",color:C.textMuted}}>tap → study abroad</div>
+                <div style={{fontSize:"1.0625rem",fontWeight:700,color:C.lavender}}>{prog.advMatch}%</div>
+                <div style={{fontSize:"0.5625rem",color:C.textMuted}}>tap → study abroad</div>
               </div>
             </div>
           ))}
@@ -1429,19 +1432,19 @@ export default function App() {
 
     const ScoreBar=({label,val,col,max=100})=>(
       <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"7px"}}>
-        <div style={{width:"85px",fontSize:"10px",color:C.textSecondary,flexShrink:0,lineHeight:1.3}}>{label}</div>
+        <div style={{width:"85px",fontSize:"0.625rem",color:C.textSecondary,flexShrink:0,lineHeight:1.3}}>{label}</div>
         <div style={{flex:1,height:"6px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}>
           <div style={{height:"100%",width:`${Math.round((val/max)*100)}%`,background:col,borderRadius:"3px",transition:"width .6s"}}/>
         </div>
-        <div style={{width:"30px",fontSize:"10px",fontWeight:700,color:col,textAlign:"right",flexShrink:0}}>{val}{max===100?"%":""}</div>
+        <div style={{width:"30px",fontSize:"0.625rem",fontWeight:700,color:col,textAlign:"right",flexShrink:0}}>{val}{max===100?"%":""}</div>
       </div>
     );
 
     const Section=({title,col,icon,children})=>(
       <div style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,marginBottom:"10px"}}>
         <div style={{display:"flex",alignItems:"center",gap:"7px",marginBottom:"12px"}}>
-          <span style={{fontSize:"16px"}}>{icon}</span>
-          <div style={{fontWeight:700,fontSize:"13px",color:col}}>{title}</div>
+          <span style={{fontSize:"1rem"}}>{icon}</span>
+          <div style={{fontWeight:700,fontSize:"0.8125rem",color:col}}>{title}</div>
         </div>
         {children}
       </div>
@@ -1457,12 +1460,12 @@ export default function App() {
           return(
             <div key={i} style={{background:C.bg,borderRadius:"10px",padding:"8px 11px",display:"flex",alignItems:"center",gap:"8px",cursor:onTap?"pointer":"default",border:`1px solid ${C.cardBorder}`}}
               onClick={()=>onTap&&onTap(item)}>
-              <div style={{width:"18px",height:"18px",borderRadius:"50%",background:`${col}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"9px",flexShrink:0,fontWeight:700,color:col}}>{i+1}</div>
+              <div style={{width:"18px",height:"18px",borderRadius:"50%",background:`${col}22`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"0.5625rem",flexShrink:0,fontWeight:700,color:col}}>{i+1}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:600,fontSize:"11px",color:C.textPrimary,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{name}</div>
-                <div style={{fontSize:"9px",color:C.textSecondary,marginTop:"1px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sub}</div>
+                <div style={{fontWeight:600,fontSize:"0.6875rem",color:C.textPrimary,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{name}</div>
+                <div style={{fontSize:"0.5625rem",color:C.textSecondary,marginTop:"1px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sub}</div>
               </div>
-              <div style={{fontSize:"14px",fontWeight:700,color:col,flexShrink:0}}>{score}%</div>
+              <div style={{fontSize:"0.875rem",fontWeight:700,color:col,flexShrink:0}}>{score}%</div>
             </div>
           );
         })}
@@ -1471,14 +1474,14 @@ export default function App() {
 
     return(<div>
       <PageHeader title="📈 Dashboard" subtitle="All your test results at a glance — download reports here." page="dashboard" color={C.gold}/>
-      <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Dashboard</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"16px"}}>All your test results and scores in one place</p>
+      <h2 style={{fontSize:"1.1875rem",fontWeight:700,marginBottom:"4px"}}>Dashboard</h2>
+      <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"16px"}}>All your test results and scores in one place</p>
 
       {!anyDone&&(
         <div style={{textAlign:"center",padding:"50px 20px"}}>
-          <div style={{fontSize:"40px",marginBottom:"10px"}}>📋</div>
-          <h3 style={{fontSize:"16px",fontWeight:700,marginBottom:"6px"}}>No tests completed yet</h3>
-          <p style={{color:C.textSecondary,fontSize:"12px",maxWidth:"320px",margin:"0 auto 18px",lineHeight:1.7}}>Complete the Career Assessment or Course Test to see your dashboard.</p>
+          <div style={{fontSize:"2.5rem",marginBottom:"10px"}}>📋</div>
+          <h3 style={{fontSize:"1rem",fontWeight:700,marginBottom:"6px"}}>No tests completed yet</h3>
+          <p style={{color:C.textSecondary,fontSize:"0.75rem",maxWidth:"320px",margin:"0 auto 18px",lineHeight:1.7}}>Complete the Career Assessment or Course Test to see your dashboard.</p>
           <div style={{display:"flex",gap:"8px",justifyContent:"center",flexWrap:"wrap"}}>
             <button style={st.btn()} onClick={()=>{setSession("assessment");setStep(-1);}}>Career Assessment</button>
             <button style={st.btn(C.teal)} onClick={()=>{setSession("coursetest");setCourseStep(-1);}}>Course Test</button>
@@ -1497,9 +1500,9 @@ export default function App() {
             ["Adv Course",     hasAdvCou  ?"Done":"Pending", hasAdvCou  ?C.lavender:C.textMuted,"✈"],
           ].map(([label,status,col,icon])=>(
             <div key={label} style={{...st.card(col+"33"),textAlign:"center",padding:"10px 8px",marginBottom:0}}>
-              <div style={{fontSize:"14px",marginBottom:"3px"}}>{icon}</div>
-              <div style={{fontSize:"10px",color:C.textSecondary,marginBottom:"3px"}}>{label}</div>
-              <div style={{fontSize:"11px",fontWeight:700,color:col}}>{status}</div>
+              <div style={{fontSize:"0.875rem",marginBottom:"3px"}}>{icon}</div>
+              <div style={{fontSize:"0.625rem",color:C.textSecondary,marginBottom:"3px"}}>{label}</div>
+              <div style={{fontSize:"0.6875rem",fontWeight:700,color:col}}>{status}</div>
             </div>
           ))}
         </div>
@@ -1513,20 +1516,20 @@ export default function App() {
               ["Creative",   scores.creative  ||0, C.accent],
               ["Social",     scores.social    ||0, C.mint],
             ].map(([l,v,c])=><ScoreBar key={l} label={l} val={v} col={c}/>)}
-            <div style={{marginTop:"6px",fontSize:"10px",color:C.textMuted}}>Academic Grades</div>
+            <div style={{marginTop:"6px",fontSize:"0.625rem",color:C.textMuted}}>Academic Grades</div>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(80px,1fr))",gap:"5px",marginTop:"5px"}}>
               {[["Math",grades.math,C.sky],["Science",grades.science,C.teal],["Language",grades.lang,C.lavender],["Social",grades.social,C.gold],["CS",grades.cs,C.accent]].map(([l,v,c])=>(
                 <div key={l} style={{background:C.bg,borderRadius:"8px",padding:"6px",textAlign:"center"}}>
-                  <div style={{fontSize:"9px",color:C.textSecondary,marginBottom:"2px"}}>{l}</div>
-                  <div style={{fontSize:"13px",fontWeight:700,color:c}}>{v}%</div>
+                  <div style={{fontSize:"0.5625rem",color:C.textSecondary,marginBottom:"2px"}}>{l}</div>
+                  <div style={{fontSize:"0.8125rem",fontWeight:700,color:c}}>{v}%</div>
                 </div>
               ))}
             </div>
-            <div style={{fontWeight:600,fontSize:"11px",marginTop:"10px",marginBottom:"5px",color:C.sky}}>Top 5 Career Matches</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginTop:"10px",marginBottom:"5px",color:C.sky}}>Top 5 Career Matches</div>
             <TopCareerList items={careerResults} scoreKey="match" col={C.sky} onTap={item=>navTo("pathway",item.Career_name)}/>
             <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
-              <button style={{...st.btn(C.sky),fontSize:"11px",padding:"7px 13px"}} onClick={downloadCareerCSV}>⬇ Career CSV</button>
-              <button style={{...st.btnOut,fontSize:"11px",padding:"6px 12px"}} onClick={()=>{setCareerResults([]);setScores({});setStep(-1);setCareerFieldFilter("all");setShuffledMods(null);setSession("assessment");}}>Redo ↺</button>
+              <button style={{...st.btn(C.sky),fontSize:"0.6875rem",padding:"7px 13px"}} onClick={downloadCareerCSV}>⬇ Career CSV</button>
+              <button style={{...st.btnOut,fontSize:"0.6875rem",padding:"6px 12px"}} onClick={()=>{setCareerResults([]);setScores({});setStep(-1);setCareerFieldFilter("all");setShuffledMods(null);setSession("assessment");}}>Redo ↺</button>
             </div>
           </Section>
         )}
@@ -1540,11 +1543,11 @@ export default function App() {
               ["Creative",   courseScores.creative  ||0, C.accent],
               ["Social",     courseScores.social    ||0, C.mint],
             ].map(([l,v,c])=><ScoreBar key={l} label={l} val={v} col={c}/>)}
-            <div style={{fontWeight:600,fontSize:"11px",marginTop:"10px",marginBottom:"5px",color:C.teal}}>Top 5 Abroad Matches</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginTop:"10px",marginBottom:"5px",color:C.teal}}>Top 5 Abroad Matches</div>
             <TopCareerList items={courseResults} scoreKey="match" col={C.teal} isAbroad={true} onTap={()=>setSession("abroad")}/>
             <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
-              <button style={{...st.btn(C.teal),fontSize:"11px",padding:"7px 13px"}} onClick={downloadCourseCSV}>⬇ Course CSV</button>
-              <button style={{...st.btnOut,fontSize:"11px",padding:"6px 12px"}} onClick={()=>{setCourseResults([]);setCourseScores({});setCourseStep(-1);setCourseFieldFilter("all");setShuffledCourseMods(null);setSession("coursetest");}}>Redo ↺</button>
+              <button style={{...st.btn(C.teal),fontSize:"0.6875rem",padding:"7px 13px"}} onClick={downloadCourseCSV}>⬇ Course CSV</button>
+              <button style={{...st.btnOut,fontSize:"0.6875rem",padding:"6px 12px"}} onClick={()=>{setCourseResults([]);setCourseScores({});setCourseStep(-1);setCourseFieldFilter("all");setShuffledCourseMods(null);setSession("coursetest");}}>Redo ↺</button>
             </div>
           </Section>
         )}
@@ -1553,15 +1556,15 @@ export default function App() {
         {hasAdvCar&&(
           <Section title="Advanced Analysis — Career Results" col={C.lavender} icon="🧠">
             {Object.entries(advCareerTraits).length>0&&(<>
-              <div style={{fontWeight:600,fontSize:"10px",color:C.textMuted,marginBottom:"6px"}}>COGNITIVE TRAIT SCORES</div>
+              <div style={{fontWeight:600,fontSize:"0.625rem",color:C.textMuted,marginBottom:"6px"}}>COGNITIVE TRAIT SCORES</div>
               {Object.entries(advCareerTraits).map(([trait,score])=>(
                 <ScoreBar key={trait} label={trait.charAt(0).toUpperCase()+trait.slice(1)} val={score} col={C.lavender}/>
               ))}
             </>)}
-            <div style={{fontWeight:600,fontSize:"11px",marginTop:"10px",marginBottom:"5px",color:C.lavender}}>Top 5 Career Matches (Advanced)</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginTop:"10px",marginBottom:"5px",color:C.lavender}}>Top 5 Career Matches (Advanced)</div>
             <TopCareerList items={advCareerResults} scoreKey="advMatch" col={C.lavender} onTap={item=>navTo("pathway",item.Career_name)}/>
             <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
-              <button style={{...st.btn(C.lavender),fontSize:"11px",padding:"7px 13px"}} onClick={()=>{
+              <button style={{...st.btn(C.lavender),fontSize:"0.6875rem",padding:"7px 13px"}} onClick={()=>{
                 const top=advCareerResults.slice(0,5).map(c=>c.Career_name||"");
                 while(top.length<5)top.push("");
                 const traits=Object.values(advCareerTraits);
@@ -1573,7 +1576,7 @@ export default function App() {
                 const b=new Blob([existing+"\n"+row],{type:"text/csv"});const u=URL.createObjectURL(b);
                 const a=document.createElement("a");a.href=u;a.download="advanced_career_results.csv";a.click();
               }}>⬇ Adv Career CSV</button>
-              <button style={{...st.btnOut,fontSize:"11px",padding:"6px 12px"}} onClick={()=>setAdvCareerResults([])}>Redo ↺</button>
+              <button style={{...st.btnOut,fontSize:"0.6875rem",padding:"6px 12px"}} onClick={()=>setAdvCareerResults([])}>Redo ↺</button>
             </div>
           </Section>
         )}
@@ -1582,15 +1585,15 @@ export default function App() {
         {hasAdvCou&&(
           <Section title="Advanced Analysis — Study Abroad Results" col={C.pink} icon="✈">
             {Object.entries(advCourseTraits).length>0&&(<>
-              <div style={{fontWeight:600,fontSize:"10px",color:C.textMuted,marginBottom:"6px"}}>COGNITIVE TRAIT SCORES</div>
+              <div style={{fontWeight:600,fontSize:"0.625rem",color:C.textMuted,marginBottom:"6px"}}>COGNITIVE TRAIT SCORES</div>
               {Object.entries(advCourseTraits).map(([trait,score])=>(
                 <ScoreBar key={trait} label={trait.charAt(0).toUpperCase()+trait.slice(1)} val={score} col={C.pink}/>
               ))}
             </>)}
-            <div style={{fontWeight:600,fontSize:"11px",marginTop:"10px",marginBottom:"5px",color:C.pink}}>Top 5 Abroad Matches (Advanced)</div>
+            <div style={{fontWeight:600,fontSize:"0.6875rem",marginTop:"10px",marginBottom:"5px",color:C.pink}}>Top 5 Abroad Matches (Advanced)</div>
             <TopCareerList items={advCourseResults} scoreKey="advMatch" col={C.pink} isAbroad={true} onTap={()=>setSession("abroad")}/>
             <div style={{display:"flex",gap:"6px",marginTop:"8px",flexWrap:"wrap"}}>
-              <button style={{...st.btn(C.pink),fontSize:"11px",padding:"7px 13px"}} onClick={()=>{
+              <button style={{...st.btn(C.pink),fontSize:"0.6875rem",padding:"7px 13px"}} onClick={()=>{
                 const top=advCourseResults.slice(0,5).map(c=>c.degree_name||"");
                 while(top.length<5)top.push("");
                 const traits=Object.values(advCourseTraits);
@@ -1602,7 +1605,7 @@ export default function App() {
                 const b=new Blob([existing+"\n"+row],{type:"text/csv"});const u=URL.createObjectURL(b);
                 const a=document.createElement("a");a.href=u;a.download="advanced_course_results.csv";a.click();
               }}>⬇ Adv Course CSV</button>
-              <button style={{...st.btnOut,fontSize:"11px",padding:"6px 12px"}} onClick={()=>setAdvCourseResults([])}>Redo ↺</button>
+              <button style={{...st.btnOut,fontSize:"0.6875rem",padding:"6px 12px"}} onClick={()=>setAdvCourseResults([])}>Redo ↺</button>
             </div>
           </Section>
         )}
@@ -1619,7 +1622,7 @@ export default function App() {
       <button style={st.tag(expCat==="all")} onClick={()=>setExpCat("all")}>All ({CAREER_DATA.length})</button>
       {CATEGORIES.map(cat=>{const meta=CAT_META[cat]||{color:C.textMuted};return<button key={cat} style={st.tag(expCat===cat,meta.color)} onClick={()=>setExpCat(expCat===cat?"all":cat)}>{cat}</button>;})}
     </div>
-    <div style={{fontSize:"10px",color:C.textMuted,marginBottom:"8px"}}>Showing {Math.min(filteredCareers.length,50)} of {filteredCareers.length}</div>
+    <div style={{fontSize:"0.625rem",color:C.textMuted,marginBottom:"8px"}}>Showing {Math.min(filteredCareers.length,50)} of {filteredCareers.length}</div>
     <div style={{display:"flex",flexDirection:"column",gap:"7px"}}>
       {filteredCareers.slice(0,50).map(career=>{
         const meta=CAT_META[career.Category]||{color:C.textMuted,icon:"◉"};
@@ -1633,15 +1636,15 @@ export default function App() {
           <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"6px"}}>
             <div style={{width:"32px",height:"32px",borderRadius:"10px",
               background:`${meta.color}18`,display:"flex",alignItems:"center",
-              justifyContent:"center",fontSize:"15px",flexShrink:0}}>{meta.icon}</div>
+              justifyContent:"center",fontSize:"0.9375rem",flexShrink:0}}>{meta.icon}</div>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontWeight:700,fontSize:"13px",color:headingPrimary,
+              <div style={{fontWeight:700,fontSize:"0.8125rem",color:headingPrimary,
                 letterSpacing:"-0.01em"}}>{career.Career_name}</div>
-              <div style={{fontSize:"11px",color:C.textMuted,marginTop:"1px"}}>{career.Category}</div>
+              <div style={{fontSize:"0.6875rem",color:C.textMuted,marginTop:"1px"}}>{career.Category}</div>
             </div>
           </div>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px"}}>
-            <span style={{fontSize:"12px",color:C.mint,fontWeight:600}}>{career.salary_range_india||"–"}</span>
+            <span style={{fontSize:"0.75rem",color:C.mint,fontWeight:600}}>{career.salary_range_india||"–"}</span>
             <div style={{display:"flex",gap:"5px"}}>
               {bMatch&&<Badge text={`${bMatch.match}% match`} col={meta.color}/>}
               <Badge text={career.future_scope||"–"} col={career.future_scope==="Very High"?C.mint:career.future_scope==="High"?C.gold:C.textMuted}/>
@@ -1660,13 +1663,13 @@ export default function App() {
       {pathResults.map(p=>{const meta=CAT_META[p.Category]||{color:C.textMuted,icon:"◉"};return(
         <div key={p.id} style={{...st.card(meta.color+"44"),display:"flex",alignItems:"center",gap:"8px",padding:"10px 14px",cursor:"pointer",borderLeft:`3px solid ${meta.color}`,marginBottom:0}}
           onClick={()=>{setPathCareer(p);setPathSearch(p.Career_name);}}>
-          <span style={{fontSize:"13px"}}>{meta.icon}</span>
-          <div style={{flex:1}}><div style={{fontWeight:600,fontSize:"12px"}}>{p.Career_name}</div><div style={{fontSize:"10px",color:C.textSecondary}}>{p.Category}</div></div>
+          <span style={{fontSize:"0.8125rem"}}>{meta.icon}</span>
+          <div style={{flex:1}}><div style={{fontWeight:600,fontSize:"0.75rem"}}>{p.Career_name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary}}>{p.Category}</div></div>
           <Badge text={p.future_scope||"–"} col={p.future_scope==="Very High"?C.mint:C.gold}/>
         </div>
       );})}
     </div>)}
-    {!pathCareer&&!pathResults.length&&<div style={{textAlign:"center",padding:"28px",color:C.textMuted,fontSize:"12px"}}>Type a career name above to see its full pathway</div>}
+    {!pathCareer&&!pathResults.length&&<div style={{textAlign:"center",padding:"28px",color:C.textMuted,fontSize:"0.75rem"}}>Type a career name above to see its full pathway</div>}
     {pathCareer&&(()=>{
       const meta=CAT_META[pathCareer.Category]||{color:C.teal,icon:"◉"};
       const sp=(v,sep=";")=>v?v.split(sep).map(s=>s.trim()).filter(Boolean):[];
@@ -1674,23 +1677,23 @@ export default function App() {
       return(<div>
         <div style={{...st.card(meta.color+"55"),borderLeft:`3px solid ${meta.color}`,marginBottom:"8px"}}>
           <div style={{display:"flex",gap:"8px",alignItems:"center",marginBottom:"6px"}}>
-            <div style={{fontSize:"18px"}}>{meta.icon}</div>
-            <div><div style={{fontWeight:700,fontSize:"14px"}}>{pathCareer.Career_name}</div><div style={{fontSize:"10px",color:C.textSecondary}}>{pathCareer.Category} · {pathCareer.salary_range_india}</div></div>
+            <div style={{fontSize:"1.125rem"}}>{meta.icon}</div>
+            <div><div style={{fontWeight:700,fontSize:"0.875rem"}}>{pathCareer.Career_name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary}}>{pathCareer.Category} · {pathCareer.salary_range_india}</div></div>
             <div style={{marginLeft:"auto"}}><Badge text={pathCareer.future_scope} col={pathCareer.future_scope==="Very High"?C.mint:C.gold}/></div>
           </div>
         </div>
-        {[[meta.color,"12th Stream",<><div style={{fontSize:"12px",marginBottom:"5px"}}>{pathCareer.required_stream}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.required_subjects_12th).map(s=><span key={s} style={{fontSize:"10px",color:C.textSecondary,background:C.bg,padding:"2px 6px",borderRadius:"6px"}}>{s}</span>)}</div></>],
-          [C.sky,"Degree / Entrance",<><div style={{fontSize:"12px",marginBottom:"4px"}}>{pathCareer.degree}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.entrance_exams,"/").map(e=><span key={e} style={{fontSize:"10px",color:C.gold,background:`${C.gold}15`,padding:"2px 7px",borderRadius:"8px"}}>{e}</span>)}</div></>],
-        ].map(([col,title,content])=>(<div key={title} style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",color:col,marginBottom:"5px"}}>{title}</div>{content}</div>))}
+        {[[meta.color,"12th Stream",<><div style={{fontSize:"0.75rem",marginBottom:"5px"}}>{pathCareer.required_stream}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.required_subjects_12th).map(s=><span key={s} style={{fontSize:"0.625rem",color:C.textSecondary,background:C.bg,padding:"2px 6px",borderRadius:"6px"}}>{s}</span>)}</div></>],
+          [C.sky,"Degree / Entrance",<><div style={{fontSize:"0.75rem",marginBottom:"4px"}}>{pathCareer.degree}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.entrance_exams,"/").map(e=><span key={e} style={{fontSize:"0.625rem",color:C.gold,background:`${C.gold}15`,padding:"2px 7px",borderRadius:"8px"}}>{e}</span>)}</div></>],
+        ].map(([col,title,content])=>(<div key={title} style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",color:col,marginBottom:"5px"}}>{title}</div>{content}</div>))}
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"7px",marginBottom:"7px"}}>
-          {[[C.teal,"Post Graduation",pathCareer.postgraduate_options],[C.lavender,"PhD",pathCareer.phd_options]].map(([col,t,v])=>(<div key={t} style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,marginBottom:0}}><div style={{fontWeight:600,fontSize:"10px",color:col,marginBottom:"4px"}}>{t}</div><div style={{fontSize:"10px",color:C.textSecondary}}>{v||"–"}</div></div>))}
+          {[[C.teal,"Post Graduation",pathCareer.postgraduate_options],[C.lavender,"PhD",pathCareer.phd_options]].map(([col,t,v])=>(<div key={t} style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,marginBottom:0}}><div style={{fontWeight:600,fontSize:"0.625rem",color:col,marginBottom:"4px"}}>{t}</div><div style={{fontSize:"0.625rem",color:C.textSecondary}}>{v||"–"}</div></div>))}
         </div>
-        {pathCareer.certifications&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",marginBottom:"5px"}}>Certifications</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{pp(pathCareer.certifications).map(c=><span key={c} style={{fontSize:"10px",color:C.mint,background:`${C.mint}15`,padding:"3px 8px",borderRadius:"20px"}}>{c}</span>)}</div></div>}
-        {pathCareer.career_levels&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",marginBottom:"6px"}}>Career Progression</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px",alignItems:"center"}}>{pathCareer.career_levels.split("->").map((l,i,arr)=>(<span key={i} style={{display:"flex",alignItems:"center",gap:"4px"}}><span style={{fontSize:"10px",color:meta.color,background:`${meta.color}15`,padding:"3px 9px",borderRadius:"20px"}}>{l.trim()}</span>{i<arr.length-1&&<span style={{color:C.textMuted,fontSize:"10px"}}>→</span>}</span>))}</div></div>}
-        {pathCareer.key_skills&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",marginBottom:"5px"}}>Key Skills</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{pp(pathCareer.key_skills).map(k=><span key={k} style={{fontSize:"10px",color:C.sky,background:`${C.sky}15`,padding:"3px 8px",borderRadius:"20px"}}>{k}</span>)}</div></div>}
-        {pathCareer.government_jobs&&<div style={{...st.card(`${C.gold}44`),borderLeft:`3px solid ${C.gold}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",color:C.gold,marginBottom:"5px"}}>Govt Jobs</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.government_jobs).map(g=><span key={g} style={{fontSize:"10px",color:C.gold,background:`${C.gold}15`,padding:"3px 8px",borderRadius:"20px"}}>{g}</span>)}</div></div>}
-        {(pathCareer.study_abroad_courses||pathCareer.study_abroad_countries)&&<div style={{...st.card(`${C.lavender}44`),borderLeft:`3px solid ${C.lavender}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"11px",color:C.lavender,marginBottom:"5px"}}>Study Abroad</div><div style={{fontSize:"11px",color:C.textSecondary,marginBottom:"4px"}}>{pathCareer.study_abroad_courses}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.study_abroad_countries).map(c=><span key={c} style={{fontSize:"10px",color:C.lavender,background:`${C.lavender}15`,padding:"2px 7px",borderRadius:"20px"}}>{c}</span>)}</div></div>}
-        <div style={{...st.card(`${C.mint}44`),borderLeft:`3px solid ${C.mint}`}}><div style={{fontWeight:600,fontSize:"11px",color:C.mint,marginBottom:"4px"}}>Salary in India</div><div style={{fontSize:"15px",fontWeight:700,color:C.mint}}>{pathCareer.salary_range_india||"–"}</div><div style={{fontSize:"9px",color:C.textMuted,marginTop:"2px"}}>Demand: {pathCareer.demand_score}/100 · {pathCareer.future_scope}</div></div>
+        {pathCareer.certifications&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"5px"}}>Certifications</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{pp(pathCareer.certifications).map(c=><span key={c} style={{fontSize:"0.625rem",color:C.mint,background:`${C.mint}15`,padding:"3px 8px",borderRadius:"20px"}}>{c}</span>)}</div></div>}
+        {pathCareer.career_levels&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"6px"}}>Career Progression</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px",alignItems:"center"}}>{pathCareer.career_levels.split("->").map((l,i,arr)=>(<span key={i} style={{display:"flex",alignItems:"center",gap:"4px"}}><span style={{fontSize:"0.625rem",color:meta.color,background:`${meta.color}15`,padding:"3px 9px",borderRadius:"20px"}}>{l.trim()}</span>{i<arr.length-1&&<span style={{color:C.textMuted,fontSize:"0.625rem"}}>→</span>}</span>))}</div></div>}
+        {pathCareer.key_skills&&<div style={{...st.card(),marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"5px"}}>Key Skills</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{pp(pathCareer.key_skills).map(k=><span key={k} style={{fontSize:"0.625rem",color:C.sky,background:`${C.sky}15`,padding:"3px 8px",borderRadius:"20px"}}>{k}</span>)}</div></div>}
+        {pathCareer.government_jobs&&<div style={{...st.card(`${C.gold}44`),borderLeft:`3px solid ${C.gold}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",color:C.gold,marginBottom:"5px"}}>Govt Jobs</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.government_jobs).map(g=><span key={g} style={{fontSize:"0.625rem",color:C.gold,background:`${C.gold}15`,padding:"3px 8px",borderRadius:"20px"}}>{g}</span>)}</div></div>}
+        {(pathCareer.study_abroad_courses||pathCareer.study_abroad_countries)&&<div style={{...st.card(`${C.lavender}44`),borderLeft:`3px solid ${C.lavender}`,marginBottom:"7px"}}><div style={{fontWeight:600,fontSize:"0.6875rem",color:C.lavender,marginBottom:"5px"}}>Study Abroad</div><div style={{fontSize:"0.6875rem",color:C.textSecondary,marginBottom:"4px"}}>{pathCareer.study_abroad_courses}</div><div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{sp(pathCareer.study_abroad_countries).map(c=><span key={c} style={{fontSize:"0.625rem",color:C.lavender,background:`${C.lavender}15`,padding:"2px 7px",borderRadius:"20px"}}>{c}</span>)}</div></div>}
+        <div style={{...st.card(`${C.mint}44`),borderLeft:`3px solid ${C.mint}`}}><div style={{fontWeight:600,fontSize:"0.6875rem",color:C.mint,marginBottom:"4px"}}>Salary in India</div><div style={{fontSize:"0.9375rem",fontWeight:700,color:C.mint}}>{pathCareer.salary_range_india||"–"}</div><div style={{fontSize:"0.5625rem",color:C.textMuted,marginTop:"2px"}}>Demand: {pathCareer.demand_score}/100 · {pathCareer.future_scope}</div></div>
       </div>);
     })()}
   </div>);
@@ -1703,7 +1706,7 @@ export default function App() {
       <PageHeader title="🏛 Govt & Entrance Exams" subtitle="All major Indian exams — JEE, NEET, GATE, UPSC, Banking and more." page="govtjobs" color={C.gold}/>
       <div style={{display:"flex",gap:"0",marginBottom:"16px",background:C.bg,borderRadius:"12px",padding:"3px",border:`1.5px solid ${C.cardBorder}`}}>
         {[["exams","📋 Entrance Exams"],["roles","👔 Govt Job Roles"]].map(([id,label])=>(
-          <button key={id} onClick={()=>setGovtTab(id)} style={{flex:1,padding:"9px",fontSize:"12px",fontWeight:govtTab===id?600:400,color:govtTab===id?C.textPrimary:C.textSecondary,background:govtTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:"pointer",fontFamily:"inherit"}}>{label}</button>
+          <button key={id} onClick={()=>setGovtTab(id)} style={{flex:1,padding:"9px",fontSize:"0.75rem",fontWeight:govtTab===id?600:400,color:govtTab===id?C.textPrimary:C.textSecondary,background:govtTab===id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:"pointer",fontFamily:"inherit"}}>{label}</button>
         ))}
       </div>
       {govtTab==="exams"&&(<div>
@@ -1712,11 +1715,11 @@ export default function App() {
           {GOVT_EXAMS.map(g=><button key={g.category} style={st.tag(govtExamCat===g.category,g.color)} onClick={()=>setGovtExamCat(govtExamCat===g.category?"all":g.category)}>{g.category}</button>)}
         </div>
         {filteredExams.map(group=>(<div key={group.category} style={{marginBottom:"16px"}}>
-          <div style={{fontWeight:600,fontSize:"12px",color:group.color,marginBottom:"7px",borderLeft:`3px solid ${group.color}`,paddingLeft:"10px"}}>{group.category}</div>
+          <div style={{fontWeight:600,fontSize:"0.75rem",color:group.color,marginBottom:"7px",borderLeft:`3px solid ${group.color}`,paddingLeft:"10px"}}>{group.category}</div>
           {group.exams.map(exam=>(<div key={exam.name} style={{...st.card(group.color+"33"),display:"flex",flexWrap:"wrap",gap:"10px",alignItems:"flex-start",padding:"10px 13px",marginBottom:"6px"}}>
-            <div style={{flex:1,minWidth:"120px"}}><div style={{fontWeight:600,fontSize:"12px"}}>{exam.name}</div><div style={{fontSize:"10px",color:C.textSecondary}}>by {exam.body}</div></div>
-            <div style={{flex:2,minWidth:"140px"}}><div style={{fontSize:"11px",color:C.textSecondary,marginBottom:"2px"}}><span style={{color:C.textMuted}}>Elig: </span>{exam.elig}</div><div style={{fontSize:"11px",color:C.textSecondary}}><span style={{color:C.textMuted}}>For: </span>{exam.for}</div></div>
-            <span style={{fontSize:"10px",padding:"3px 9px",borderRadius:"20px",background:exam.level==="National"?`${C.sky}20`:`${C.teal}20`,color:exam.level==="National"?C.sky:C.teal}}>{exam.level}</span>
+            <div style={{flex:1,minWidth:"120px"}}><div style={{fontWeight:600,fontSize:"0.75rem"}}>{exam.name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary}}>by {exam.body}</div></div>
+            <div style={{flex:2,minWidth:"140px"}}><div style={{fontSize:"0.6875rem",color:C.textSecondary,marginBottom:"2px"}}><span style={{color:C.textMuted}}>Elig: </span>{exam.elig}</div><div style={{fontSize:"0.6875rem",color:C.textSecondary}}><span style={{color:C.textMuted}}>For: </span>{exam.for}</div></div>
+            <span style={{fontSize:"0.625rem",padding:"3px 9px",borderRadius:"20px",background:exam.level==="National"?`${C.sky}20`:`${C.teal}20`,color:exam.level==="National"?C.sky:C.teal}}>{exam.level}</span>
           </div>))}
         </div>))}
       </div>)}
@@ -1724,8 +1727,8 @@ export default function App() {
         <input value={govtSearch} onChange={e=>setGovtSearch(e.target.value)} placeholder="Search career or govt role..." style={{...st.input,marginBottom:"10px"}}/>
         {govtRoles.map(career=>{const meta=CAT_META[career.Category]||{color:C.gold,icon:"◉"};return(
           <div key={career.id} style={{...st.card(meta.color+"44"),borderLeft:`3px solid ${meta.color}`,padding:"11px 14px",marginBottom:"7px"}}>
-            <div style={{display:"flex",gap:"8px",alignItems:"flex-start",marginBottom:"6px"}}><span style={{fontSize:"13px"}}>{meta.icon}</span><div style={{flex:1}}><div style={{fontWeight:600,fontSize:"12px"}}>{career.Career_name}</div><div style={{fontSize:"10px",color:C.textSecondary}}>{career.Category}</div></div><Badge text={career.future_scope||"–"} col={career.future_scope==="Very High"?C.mint:C.gold}/></div>
-            <div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{career.government_jobs.split(";").map(g=>g.trim()).filter(Boolean).map(g=><span key={g} style={{fontSize:"10px",color:C.gold,background:`${C.gold}15`,padding:"3px 8px",borderRadius:"20px"}}>{g}</span>)}</div>
+            <div style={{display:"flex",gap:"8px",alignItems:"flex-start",marginBottom:"6px"}}><span style={{fontSize:"0.8125rem"}}>{meta.icon}</span><div style={{flex:1}}><div style={{fontWeight:600,fontSize:"0.75rem"}}>{career.Career_name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary}}>{career.Category}</div></div><Badge text={career.future_scope||"–"} col={career.future_scope==="Very High"?C.mint:C.gold}/></div>
+            <div style={{display:"flex",flexWrap:"wrap",gap:"4px"}}>{career.government_jobs.split(";").map(g=>g.trim()).filter(Boolean).map(g=><span key={g} style={{fontSize:"0.625rem",color:C.gold,background:`${C.gold}15`,padding:"3px 8px",borderRadius:"20px"}}>{g}</span>)}</div>
           </div>
         );})}
       </div>)}
@@ -1734,21 +1737,21 @@ export default function App() {
 
   // ── STUDY ABROAD ──────────────────────────────────────────────────────────
   const renderAbroad=()=>(<div>
-    <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Study Abroad Programs</h2>
-    <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"12px"}}><strong style={{color:C.textPrimary}}>354 programs</strong> worldwide</p>
-    <div style={{marginBottom:"8px"}}><div style={{fontSize:"10px",color:C.textMuted,marginBottom:"4px"}}>Field</div><div style={{display:"flex",flexWrap:"wrap",gap:"5px"}}>{abroadFields.map(f=><button key={f} style={st.tag(abroadField===f,C.lavender)} onClick={()=>setAbroadField(f)}>{f}</button>)}</div></div>
-    <div style={{marginBottom:"12px"}}><div style={{fontSize:"10px",color:C.textMuted,marginBottom:"4px"}}>Level</div><div style={{display:"flex",flexWrap:"wrap",gap:"5px"}}>{abroadLevels.map(l=><button key={l} style={st.tag(abroadLevel===l,C.pink)} onClick={()=>setAbroadLevel(l)}>{l}</button>)}</div></div>
-    <div style={{fontSize:"10px",color:C.textMuted,marginBottom:"8px"}}>Showing {Math.min(filteredAbroad.length,60)} of {filteredAbroad.length}</div>
+    <h2 style={{fontSize:"1.1875rem",fontWeight:700,marginBottom:"4px"}}>Study Abroad Programs</h2>
+    <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"12px"}}><strong style={{color:C.textPrimary}}>354 programs</strong> worldwide</p>
+    <div style={{marginBottom:"8px"}}><div style={{fontSize:"0.625rem",color:C.textMuted,marginBottom:"4px"}}>Field</div><div style={{display:"flex",flexWrap:"wrap",gap:"5px"}}>{abroadFields.map(f=><button key={f} style={st.tag(abroadField===f,C.lavender)} onClick={()=>setAbroadField(f)}>{f}</button>)}</div></div>
+    <div style={{marginBottom:"12px"}}><div style={{fontSize:"0.625rem",color:C.textMuted,marginBottom:"4px"}}>Level</div><div style={{display:"flex",flexWrap:"wrap",gap:"5px"}}>{abroadLevels.map(l=><button key={l} style={st.tag(abroadLevel===l,C.pink)} onClick={()=>setAbroadLevel(l)}>{l}</button>)}</div></div>
+    <div style={{fontSize:"0.625rem",color:C.textMuted,marginBottom:"8px"}}>Showing {Math.min(filteredAbroad.length,60)} of {filteredAbroad.length}</div>
     <div style={{display:"flex",flexDirection:"column",gap:"7px"}}>
       {filteredAbroad.slice(0,60).map((a,i)=>(<div key={i} style={{...st.card(`${C.lavender}44`),borderLeft:`3px solid ${C.lavender}`,padding:"11px 14px",marginBottom:0}}>
         <PageHeader title="✈️ Study Abroad" subtitle="354+ international programmes matched to your scores." page="abroad" color={C.sky}/>
         <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"6px",marginBottom:"5px"}}>
-          <div><div style={{fontWeight:600,fontSize:"12px"}}>{a.degree_name}</div><div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{a.major} · {a.field}</div></div>
-          <div style={{display:"flex",gap:"5px",alignItems:"center"}}><Badge text={a.program_level} col={C.lavender}/><span style={{fontSize:"10px",color:C.mint,fontWeight:600}}>{a.estimated_salary}</span></div>
+          <div><div style={{fontWeight:600,fontSize:"0.75rem"}}>{a.degree_name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{a.major} · {a.field}</div></div>
+          <div style={{display:"flex",gap:"5px",alignItems:"center"}}><Badge text={a.program_level} col={C.lavender}/><span style={{fontSize:"0.625rem",color:C.mint,fontWeight:600}}>{a.estimated_salary}</span></div>
         </div>
-        <div style={{fontSize:"10px",color:C.textMuted,marginBottom:"5px"}}>Eligible: {a.eligible_stream_or_degree}</div>
+        <div style={{fontSize:"0.625rem",color:C.textMuted,marginBottom:"5px"}}>Eligible: {a.eligible_stream_or_degree}</div>
         <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
-          {[["Analytical",a.analytical_score,C.sky],["Math",a.math_score,C.teal],["Creative",a.creativity_score,C.lavender],["Comm",a.communication_score,C.accent],["Social",a.social_score,C.mint],["Demand",a.demand_score,C.gold]].map(([lbl,val,col])=>(<div key={lbl} style={{textAlign:"center"}}><div style={{fontSize:"9px",color:C.textMuted}}>{lbl}</div><div style={{fontSize:"11px",fontWeight:600,color:col}}>{val}/10</div></div>))}
+          {[["Analytical",a.analytical_score,C.sky],["Math",a.math_score,C.teal],["Creative",a.creativity_score,C.lavender],["Comm",a.communication_score,C.accent],["Social",a.social_score,C.mint],["Demand",a.demand_score,C.gold]].map(([lbl,val,col])=>(<div key={lbl} style={{textAlign:"center"}}><div style={{fontSize:"0.5625rem",color:C.textMuted}}>{lbl}</div><div style={{fontSize:"0.6875rem",fontWeight:600,color:col}}>{val}/10</div></div>))}
         </div>
       </div>))}
     </div>
@@ -1756,8 +1759,8 @@ export default function App() {
 
   // ── JOB MARKET ────────────────────────────────────────────────────────────
   const renderJobs=()=>(<div>
-    <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Job Market Insights</h2>
-    <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"12px"}}>Demand scores & salary from 214 career dataset</p>
+    <h2 style={{fontSize:"1.1875rem",fontWeight:700,marginBottom:"4px"}}>Job Market Insights</h2>
+    <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"12px"}}>Demand scores & salary from 214 career dataset</p>
     <div style={{display:"flex",flexWrap:"wrap",gap:"5px",marginBottom:"12px"}}>
       <button style={st.tag(jobCat==="all")} onClick={()=>setJobCat("all")}>All</button>
       {CATEGORIES.map(cat=>{const meta=CAT_META[cat]||{color:C.textMuted};return<button key={cat} style={st.tag(jobCat===cat,meta.color)} onClick={()=>setJobCat(jobCat===cat?"all":cat)}>{cat}</button>;})}
@@ -1767,11 +1770,11 @@ export default function App() {
         <div key={job.id} style={{...st.card(meta.color+"33"),padding:"11px 14px",marginBottom:0}}>
         <PageHeader title="💼 Job Market" subtitle="Demand levels, future scope and hiring trends across all career fields." page="jobs" color={C.mint}/>
           <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:"6px"}}>
-            <div><div style={{fontWeight:600,fontSize:"12px"}}>{job.Career_name}</div><div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>{job.Category} · {job.salary_range_india||"–"}</div></div>
+            <div><div style={{fontWeight:600,fontSize:"0.75rem"}}>{job.Career_name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>{job.Category} · {job.salary_range_india||"–"}</div></div>
             <Badge text={job.future_scope||"–"} col={job.future_scope==="Very High"?C.mint:job.future_scope==="High"?C.gold:C.textMuted}/>
           </div>
           <div style={{marginTop:"6px"}}>
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:"9px",marginBottom:"2px",color:C.textSecondary}}><span>Demand</span><span style={{fontWeight:600,color:C.textPrimary}}>{job.demand_score}/100</span></div>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:"0.5625rem",marginBottom:"2px",color:C.textSecondary}}><span>Demand</span><span style={{fontWeight:600,color:C.textPrimary}}>{job.demand_score}/100</span></div>
             <div style={{height:"4px",background:C.bg,borderRadius:"2px",overflow:"hidden"}}><div style={{height:"100%",width:`${job.demand_score}%`,background:`linear-gradient(90deg,${C.teal},${C.sky})`,borderRadius:"2px"}}/></div>
           </div>
         </div>
@@ -1812,15 +1815,15 @@ export default function App() {
     ];
 
     return(<div>
-      <h2 style={{fontSize:"19px",fontWeight:700,marginBottom:"4px"}}>Study Planner</h2>
-      <p style={{color:C.textSecondary,fontSize:"12px",marginBottom:"14px"}}>Your personal study execution tool — goals, countdowns, schedule & habits</p>
+      <h2 style={{fontSize:"1.1875rem",fontWeight:700,marginBottom:"4px"}}>Study Planner</h2>
+      <p style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"14px"}}>Your personal study execution tool — goals, countdowns, schedule & habits</p>
 
       {/* Tab switcher */}
       <div style={{display:"flex",gap:"4px",marginBottom:"16px",background:C.bg,borderRadius:"12px",padding:"3px",border:`1px solid ${C.cardBorder}`}}>
         <PageHeader title="📅 Study Planner" subtitle="Set goals, countdown to exams, plan your weekly schedule and track habits." page="planner" color={C.teal}/>
         {tabs.map(t=>(
-          <button key={t.id} onClick={()=>setPlanTab(t.id)} style={{flex:1,padding:"8px 4px",fontSize:"11px",fontWeight:planTab===t.id?700:400,color:planTab===t.id?C.textPrimary:C.textSecondary,background:planTab===t.id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:"pointer",fontFamily:"inherit"}}>
-            <span style={{fontSize:"13px",display:"block",marginBottom:"1px"}}>{t.icon}</span>{t.label}
+          <button key={t.id} onClick={()=>setPlanTab(t.id)} style={{flex:1,padding:"8px 4px",fontSize:"0.6875rem",fontWeight:planTab===t.id?700:400,color:planTab===t.id?C.textPrimary:C.textSecondary,background:planTab===t.id?C.card:"transparent",border:"none",borderRadius:"10px",cursor:"pointer",fontFamily:"inherit"}}>
+            <span style={{fontSize:"0.8125rem",display:"block",marginBottom:"1px"}}>{t.icon}</span>{t.label}
           </button>
         ))}
       </div>
@@ -1830,34 +1833,34 @@ export default function App() {
         <div style={{display:"flex",gap:"7px",marginBottom:"12px",flexWrap:"wrap"}}>
           {["daily","weekly"].map(p=>(
             <div style={{display:"flex",flexDirection:"column",gap:"5px"}}>
-              <div style={{fontSize:"10px",color:C.textSecondary,fontWeight:600,textTransform:"uppercase",letterSpacing:"1px"}}>{p} goals</div>
+              <div style={{fontSize:"0.625rem",color:C.textSecondary,fontWeight:600,textTransform:"uppercase",letterSpacing:"1px"}}>{p} goals</div>
               {goals.filter(g=>g.period===p).map(g=>(
                 <div key={g.id} style={{...st.card(priorityCol[g.priority]+"44"),display:"flex",alignItems:"center",gap:"9px",padding:"10px 13px",borderLeft:`3px solid ${priorityCol[g.priority]}`,marginBottom:0,minWidth:"280px"}}>
                   <input type="checkbox" checked={g.done} onChange={()=>setGoals(gs=>gs.map(x=>x.id===g.id?{...x,done:!x.done}:x))}
                     style={{width:"16px",height:"16px",accentColor:priorityCol[g.priority],cursor:"pointer",flexShrink:0}}/>
-                  <div style={{flex:1,textDecoration:g.done?"line-through":"none",color:g.done?C.textMuted:C.textPrimary,fontSize:"13px"}}>{g.text}</div>
-                  <span style={{fontSize:"9px",padding:"2px 7px",borderRadius:"20px",background:`${priorityCol[g.priority]}22`,color:priorityCol[g.priority],fontWeight:600,flexShrink:0}}>{g.priority}</span>
-                  <button onClick={()=>setGoals(gs=>gs.filter(x=>x.id!==g.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"14px",padding:"0 2px",flexShrink:0}}>×</button>
+                  <div style={{flex:1,textDecoration:g.done?"line-through":"none",color:g.done?C.textMuted:C.textPrimary,fontSize:"0.8125rem"}}>{g.text}</div>
+                  <span style={{fontSize:"0.5625rem",padding:"2px 7px",borderRadius:"20px",background:`${priorityCol[g.priority]}22`,color:priorityCol[g.priority],fontWeight:600,flexShrink:0}}>{g.priority}</span>
+                  <button onClick={()=>setGoals(gs=>gs.filter(x=>x.id!==g.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"0.875rem",padding:"0 2px",flexShrink:0}}>×</button>
                 </div>
               ))}
-              {goals.filter(g=>g.period===p).length===0&&<div style={{fontSize:"11px",color:C.textMuted,padding:"8px 0"}}>No {p} goals yet</div>}
+              {goals.filter(g=>g.period===p).length===0&&<div style={{fontSize:"0.6875rem",color:C.textMuted,padding:"8px 0"}}>No {p} goals yet</div>}
             </div>
           ))}
         </div>
         <div style={{...st.card(),marginTop:"6px"}}>
-          <div style={{fontWeight:600,fontSize:"11px",marginBottom:"9px",color:C.sky}}>+ Add New Goal</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",marginBottom:"9px",color:C.sky}}>+ Add New Goal</div>
           <input value={newGoal} onChange={e=>setNewGoal(e.target.value)} placeholder="e.g. Solve 30 maths problems" style={{...st.input,marginBottom:"7px"}}
             onKeyDown={e=>{if(e.key==="Enter"&&newGoal.trim()){setGoals(gs=>[...gs,{id:Date.now(),text:newGoal.trim(),done:false,period:newPeriod,priority:newPriority}]);setNewGoal("");}}}/>
           <div style={{display:"flex",gap:"6px",flexWrap:"wrap"}}>
-            {["daily","weekly"].map(p=><button key={p} onClick={()=>setNewPeriod(p)} style={{...st.tag(newPeriod===p,C.sky),fontSize:"11px"}}>{p}</button>)}
+            {["daily","weekly"].map(p=><button key={p} onClick={()=>setNewPeriod(p)} style={{...st.tag(newPeriod===p,C.sky),fontSize:"0.6875rem"}}>{p}</button>)}
             <div style={{flex:1}}/>
-            {["high","medium","low"].map(p=><button key={p} onClick={()=>setNewPriority(p)} style={{...st.tag(newPriority===p,priorityCol[p]),fontSize:"11px"}}>{p}</button>)}
+            {["high","medium","low"].map(p=><button key={p} onClick={()=>setNewPriority(p)} style={{...st.tag(newPriority===p,priorityCol[p]),fontSize:"0.6875rem"}}>{p}</button>)}
             <button onClick={()=>{if(newGoal.trim()){setGoals(gs=>[...gs,{id:Date.now(),text:newGoal.trim(),done:false,period:newPeriod,priority:newPriority}]);setNewGoal("");}}} style={st.btn(C.sky)}>Add</button>
           </div>
         </div>
-        <div style={{display:"flex",gap:"8px",marginTop:"8px",flexWrap:"wrap",fontSize:"11px",color:C.textSecondary,alignItems:"center"}}>
+        <div style={{display:"flex",gap:"8px",marginTop:"8px",flexWrap:"wrap",fontSize:"0.6875rem",color:C.textSecondary,alignItems:"center"}}>
           <span>✓ {goals.filter(g=>g.done).length}/{goals.length} done</span>
-          <button onClick={()=>setGoals(gs=>gs.map(g=>({...g,done:false})))} style={{...st.btnOut,fontSize:"10px",padding:"4px 10px"}}>Reset Daily</button>
+          <button onClick={()=>setGoals(gs=>gs.map(g=>({...g,done:false})))} style={{...st.btnOut,fontSize:"0.625rem",padding:"4px 10px"}}>Reset Daily</button>
         </div>
       </div>)}
 
@@ -1873,30 +1876,30 @@ export default function App() {
               <div key={exam.id} style={{...st.card(col+"44"),borderLeft:`3px solid ${col}`,padding:"14px 16px",marginBottom:0}}>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:"8px"}}>
                   <div>
-                    <div style={{fontWeight:700,fontSize:"14px"}}>{exam.name}</div>
-                    <div style={{fontSize:"10px",color:C.textSecondary,marginTop:"2px"}}>{(()=>{const[y,m,d]=exam.date.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});})()}</div>
+                    <div style={{fontWeight:700,fontSize:"0.875rem"}}>{exam.name}</div>
+                    <div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"2px"}}>{(()=>{const[y,m,d]=exam.date.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});})()}</div>
                   </div>
                   <div style={{textAlign:"right"}}>
-                    <div style={{fontSize:"26px",fontWeight:800,color:col,lineHeight:1}}>{days<0?"Completed ✓":days===0?"Today!":days}</div>
-                    {days>0&&<div style={{fontSize:"10px",color:C.textMuted}}>days left</div>}
+                    <div style={{fontSize:"1.625rem",fontWeight:800,color:col,lineHeight:1}}>{days<0?"Completed ✓":days===0?"Today!":days}</div>
+                    {days>0&&<div style={{fontSize:"0.625rem",color:C.textMuted}}>days left</div>}
                   </div>
                 </div>
                 <div style={{height:"5px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}>
                   <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${col}88,${col})`,borderRadius:"3px"}}/>
                 </div>
-                {urgent&&days>0&&<div style={{fontSize:"10px",color:C.accent,marginTop:"5px",fontWeight:600}}>⚠ Less than 30 days — increase study intensity!</div>}
-                <button onClick={()=>setPlanExams(es=>es.filter(e=>e.id!==exam.id))} style={{...st.btnOut,fontSize:"10px",padding:"4px 10px",marginTop:"8px"}}>Remove</button>
+                {urgent&&days>0&&<div style={{fontSize:"0.625rem",color:C.accent,marginTop:"5px",fontWeight:600}}>⚠ Less than 30 days — increase study intensity!</div>}
+                <button onClick={()=>setPlanExams(es=>es.filter(e=>e.id!==exam.id))} style={{...st.btnOut,fontSize:"0.625rem",padding:"4px 10px",marginTop:"8px"}}>Remove</button>
               </div>
             );
           })}
-          {planExams.length===0&&<div style={{textAlign:"center",padding:"24px",color:C.textMuted,fontSize:"12px"}}>No exams added yet</div>}
+          {planExams.length===0&&<div style={{textAlign:"center",padding:"24px",color:C.textMuted,fontSize:"0.75rem"}}>No exams added yet</div>}
         </div>
         <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.accent,marginBottom:"9px"}}>+ Add Exam</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",color:C.accent,marginBottom:"9px"}}>+ Add Exam</div>
           <input value={newExam.name} onChange={e=>setNewExam(x=>({...x,name:e.target.value}))} placeholder="Exam name e.g. JEE Main 2026" style={{...st.input,marginBottom:"7px"}}/>
           <input type="date" value={newExam.date} onChange={e=>setNewExam(x=>({...x,date:e.target.value}))}
             style={{...st.input,marginBottom:"7px",colorScheme:"dark",color:C.textPrimary,background:C.bg}}/>
-          {newExam.name&&!newExam.date&&<div style={{fontSize:"10px",color:C.gold,marginBottom:"5px"}}>⚠ Please pick a date above</div>}
+          {newExam.name&&!newExam.date&&<div style={{fontSize:"0.625rem",color:C.gold,marginBottom:"5px"}}>⚠ Please pick a date above</div>}
           <button onClick={()=>{
             if(newExam.name&&newExam.date){
               setPlanExams(es=>[...es,{id:Date.now(),name:newExam.name,date:newExam.date,color:C.sky}]);
@@ -1913,14 +1916,14 @@ export default function App() {
             const dayItems=schedule.filter(s=>s.day===day);
             if(dayItems.length===0)return null;
             return(<div key={day} style={{marginBottom:"10px"}}>
-              <div style={{fontWeight:600,fontSize:"12px",color:C.sky,marginBottom:"5px",borderLeft:`3px solid ${C.sky}`,paddingLeft:"9px"}}>{day}</div>
+              <div style={{fontWeight:600,fontSize:"0.75rem",color:C.sky,marginBottom:"5px",borderLeft:`3px solid ${C.sky}`,paddingLeft:"9px"}}>{day}</div>
               <div style={{display:"flex",flexDirection:"column",gap:"5px"}}>
                 {dayItems.map(s=>(
                   <div key={s.id} style={{background:C.bg,border:`1px solid ${s.col}44`,borderLeft:`3px solid ${s.col}`,borderRadius:"10px",padding:"8px 12px",display:"flex",alignItems:"center",gap:"10px"}}>
-                    <div style={{width:"52px",fontSize:"10px",color:C.textSecondary,flexShrink:0}}>{(()=>{const [h,m]=s.time.split(":");const hr=parseInt(h);return `${hr===0?12:hr>12?hr-12:hr}:${m} ${hr<12?"AM":"PM"}`})()}</div>
-                    <div style={{flex:1,fontWeight:600,fontSize:"12px"}}>{s.subject}</div>
-                    <span style={{fontSize:"10px",padding:"2px 7px",borderRadius:"20px",background:`${s.col}22`,color:s.col}}>{s.dur}</span>
-                    <button onClick={()=>setSchedule(ss=>ss.filter(x=>x.id!==s.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"14px"}}>×</button>
+                    <div style={{width:"52px",fontSize:"0.625rem",color:C.textSecondary,flexShrink:0}}>{(()=>{const [h,m]=s.time.split(":");const hr=parseInt(h);return `${hr===0?12:hr>12?hr-12:hr}:${m} ${hr<12?"AM":"PM"}`})()}</div>
+                    <div style={{flex:1,fontWeight:600,fontSize:"0.75rem"}}>{s.subject}</div>
+                    <span style={{fontSize:"0.625rem",padding:"2px 7px",borderRadius:"20px",background:`${s.col}22`,color:s.col}}>{s.dur}</span>
+                    <button onClick={()=>setSchedule(ss=>ss.filter(x=>x.id!==s.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"0.875rem"}}>×</button>
                   </div>
                 ))}
               </div>
@@ -1928,7 +1931,7 @@ export default function App() {
           })}
         </div>
         <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.teal,marginBottom:"9px"}}>+ Add Session</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",color:C.teal,marginBottom:"9px"}}>+ Add Session</div>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"7px",marginBottom:"7px"}}>
             <select value={newSched.day} onChange={e=>setNewSched(s=>({...s,day:e.target.value}))} style={{...st.input,padding:"9px 12px"}}>
               {DAYS_FULL.map(d=><option key={d} value={d}>{d}</option>)}
@@ -1947,7 +1950,7 @@ export default function App() {
           </div>
           <button onClick={()=>{if(newSched.subject.trim()){const colors=[C.sky,C.teal,C.mint,C.lavender,C.gold,C.accent,C.orange,C.pink];setSchedule(ss=>[...ss,{id:Date.now(),...newSched,col:colors[ss.length%colors.length]}]);setNewSched(s=>({...s,subject:""}));}}} style={st.btn(C.teal)}>Add Session</button>
         </div>
-        <button onClick={()=>setSchedule([])} style={{...st.btnOut,fontSize:"11px",padding:"6px 13px",marginTop:"6px"}}>Clear All</button>
+        <button onClick={()=>setSchedule([])} style={{...st.btnOut,fontSize:"0.6875rem",padding:"6px 13px",marginTop:"6px"}}>Clear All</button>
       </div>)}
 
       {/* ── HABITS ── */}
@@ -1959,14 +1962,14 @@ export default function App() {
             return(
               <div key={h.id} style={{...st.card(),marginBottom:0}}>
                 <div style={{display:"flex",alignItems:"center",gap:"10px",marginBottom:"8px"}}>
-                  <span style={{fontSize:"20px"}}>{h.icon}</span>
-                  <div style={{flex:1}}><div style={{fontWeight:600,fontSize:"13px"}}>{h.name}</div><div style={{fontSize:"10px",color:C.textSecondary,marginTop:"1px"}}>🔥 {h.streak} day streak · {done}/{h.target} this week</div></div>
-                  <button onClick={()=>setHabits(hs=>hs.filter(x=>x.id!==h.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"16px"}}>×</button>
+                  <span style={{fontSize:"1.25rem"}}>{h.icon}</span>
+                  <div style={{flex:1}}><div style={{fontWeight:600,fontSize:"0.8125rem"}}>{h.name}</div><div style={{fontSize:"0.625rem",color:C.textSecondary,marginTop:"1px"}}>🔥 {h.streak} day streak · {done}/{h.target} this week</div></div>
+                  <button onClick={()=>setHabits(hs=>hs.filter(x=>x.id!==h.id))} style={{background:"none",border:"none",color:C.textMuted,cursor:"pointer",fontSize:"1rem"}}>×</button>
                 </div>
                 <div style={{display:"flex",gap:"4px",marginBottom:"6px"}}>
                   {DAYS_SHORT.map((day,i)=>(
                     <button key={day} onClick={()=>setHabits(hs=>hs.map(x=>x.id===h.id?{...x,days:x.days.map((d,j)=>j===i?d?0:1:d),streak:x.days[i]?Math.max(0,x.streak-1):x.streak+1}:x))}
-                      style={{flex:1,padding:"5px 2px",borderRadius:"7px",border:`1px solid ${h.days[i]?C.mint:C.cardBorder}`,background:h.days[i]?`${C.mint}22`:C.bg,cursor:"pointer",fontSize:"10px",color:h.days[i]?C.mint:C.textMuted,fontFamily:"inherit"}}>
+                      style={{flex:1,padding:"5px 2px",borderRadius:"7px",border:`1px solid ${h.days[i]?C.mint:C.cardBorder}`,background:h.days[i]?`${C.mint}22`:C.bg,cursor:"pointer",fontSize:"0.625rem",color:h.days[i]?C.mint:C.textMuted,fontFamily:"inherit"}}>
                       <div>{day}</div><div style={{marginTop:"2px"}}>{h.days[i]?"✓":"○"}</div>
                     </button>
                   ))}
@@ -1974,29 +1977,29 @@ export default function App() {
                 <div style={{height:"5px",background:C.bg,borderRadius:"3px",overflow:"hidden"}}>
                   <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${C.mint},${C.sky})`,borderRadius:"3px"}}/>
                 </div>
-                <div style={{fontSize:"9px",color:C.textMuted,marginTop:"3px",textAlign:"right"}}>{pct}% this week</div>
+                <div style={{fontSize:"0.5625rem",color:C.textMuted,marginTop:"3px",textAlign:"right"}}>{pct}% this week</div>
               </div>
             );
           })}
         </div>
         <div style={st.card()}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.mint,marginBottom:"9px"}}>+ Add Habit</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",color:C.mint,marginBottom:"9px"}}>+ Add Habit</div>
           <div style={{display:"grid",gridTemplateColumns:"48px 1fr",gap:"7px",marginBottom:"7px"}}>
-            <input value={newHabit.icon} onChange={e=>setNewHabit(h=>({...h,icon:e.target.value}))} style={{...st.input,textAlign:"center",fontSize:"18px"}} maxLength="2"/>
+            <input value={newHabit.icon} onChange={e=>setNewHabit(h=>({...h,icon:e.target.value}))} style={{...st.input,textAlign:"center",fontSize:"1.125rem"}} maxLength="2"/>
             <input value={newHabit.name} onChange={e=>setNewHabit(h=>({...h,name:e.target.value}))} placeholder="Habit name e.g. Morning Study" style={st.input}/>
           </div>
           <div style={{display:"flex",gap:"6px",alignItems:"center",marginBottom:"7px"}}>
-            <span style={{fontSize:"11px",color:C.textSecondary}}>Target:</span>
+            <span style={{fontSize:"0.6875rem",color:C.textSecondary}}>Target:</span>
             {[3,5,7].map(n=><button key={n} onClick={()=>setNewHabit(h=>({...h,target:n}))} style={st.tag(newHabit.target===n,C.mint)}>{n}×/week</button>)}
           </div>
           <button onClick={()=>{if(newHabit.name.trim()){setHabits(hs=>[...hs,{id:Date.now(),...newHabit,streak:0,days:[0,0,0,0,0,0,0]}]);setNewHabit({name:"",icon:"📖",target:7});}}} style={st.btn(C.mint)}>Add Habit</button>
         </div>
         <div style={{...st.card(`${C.gold}44`),background:`${C.gold}08`,marginTop:"2px"}}>
-          <div style={{fontWeight:600,fontSize:"11px",color:C.gold,marginBottom:"5px"}}>📊 Weekly Summary</div>
+          <div style={{fontWeight:600,fontSize:"0.6875rem",color:C.gold,marginBottom:"5px"}}>📊 Weekly Summary</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"7px"}}>
-            <div style={{textAlign:"center"}}><div style={{fontSize:"18px",fontWeight:700,color:C.mint}}>{habits.reduce((s,h)=>s+h.days.filter(Boolean).length,0)}</div><div style={{fontSize:"9px",color:C.textSecondary}}>Total Check-ins</div></div>
-            <div style={{textAlign:"center"}}><div style={{fontSize:"18px",fontWeight:700,color:C.gold}}>{Math.max(...habits.map(h=>h.streak),0)}</div><div style={{fontSize:"9px",color:C.textSecondary}}>Longest Streak</div></div>
-            <div style={{textAlign:"center"}}><div style={{fontSize:"18px",fontWeight:700,color:C.sky}}>{habits.length}</div><div style={{fontSize:"9px",color:C.textSecondary}}>Active Habits</div></div>
+            <div style={{textAlign:"center"}}><div style={{fontSize:"1.125rem",fontWeight:700,color:C.mint}}>{habits.reduce((s,h)=>s+h.days.filter(Boolean).length,0)}</div><div style={{fontSize:"0.5625rem",color:C.textSecondary}}>Total Check-ins</div></div>
+            <div style={{textAlign:"center"}}><div style={{fontSize:"1.125rem",fontWeight:700,color:C.gold}}>{Math.max(...habits.map(h=>h.streak),0)}</div><div style={{fontSize:"0.5625rem",color:C.textSecondary}}>Longest Streak</div></div>
+            <div style={{textAlign:"center"}}><div style={{fontSize:"1.125rem",fontWeight:700,color:C.sky}}>{habits.length}</div><div style={{fontSize:"0.5625rem",color:C.textSecondary}}>Active Habits</div></div>
           </div>
         </div>
       </div>)}
@@ -2006,12 +2009,12 @@ export default function App() {
   // ── COMING SOON ───────────────────────────────────────────────────────────
   const comingSoon=(icon,title,desc,col,features)=>(
     <div style={{textAlign:"center",padding:"60px 20px"}}>
-      <div style={{fontSize:"40px",marginBottom:"10px"}}>{icon}</div>
-      <h2 style={{fontSize:"21px",fontWeight:700,margin:"0 0 6px"}}>{title}</h2>
-      <span style={{fontSize:"10px",padding:"4px 14px",borderRadius:"20px",background:`${col}20`,color:col,fontWeight:600,display:"inline-block",marginBottom:"14px"}}>Coming Soon</span>
-      <p style={{color:C.textSecondary,fontSize:"13px",maxWidth:"380px",margin:"0 auto 18px",lineHeight:1.7}}>{desc}</p>
+      <div style={{fontSize:"2.5rem",marginBottom:"10px"}}>{icon}</div>
+      <h2 style={{fontSize:"1.3125rem",fontWeight:700,margin:"0 0 6px"}}>{title}</h2>
+      <span style={{fontSize:"0.625rem",padding:"4px 14px",borderRadius:"20px",background:`${col}20`,color:col,fontWeight:600,display:"inline-block",marginBottom:"14px"}}>Coming Soon</span>
+      <p style={{color:C.textSecondary,fontSize:"0.8125rem",maxWidth:"380px",margin:"0 auto 18px",lineHeight:1.7}}>{desc}</p>
       <div style={{display:"flex",flexDirection:"column",gap:"7px",maxWidth:"320px",margin:"0 auto"}}>
-        {features.map(f=><div key={f} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"9px",padding:"9px 13px",fontSize:"12px",color:C.textMuted,textAlign:"left"}}>{f}</div>)}
+        {features.map(f=><div key={f} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"9px",padding:"9px 13px",fontSize:"0.75rem",color:C.textMuted,textAlign:"left"}}>{f}</div>)}
       </div>
     </div>
   );
@@ -2034,9 +2037,9 @@ export default function App() {
       const win=(label==="Demand Score"&&a&&b)?parseFloat(a)>parseFloat(b)?"a":parseFloat(b)>parseFloat(a)?"b":"":"";
       return(
         <tr style={{borderBottom:`1.5px solid ${C.cardBorder}`}}>
-          <td style={{padding:"10px 14px",color:C.textMuted,fontSize:"13px",fontWeight:600,width:"26%"}}>{label}</td>
-          <td style={{padding:"10px 14px",fontSize:"13px",color:win==="a"?C.mint:C.textPrimary,width:"37%",background:win==="a"?"rgba(16,185,129,0.08)":"transparent"}}>{a||"—"}</td>
-          <td style={{padding:"10px 14px",fontSize:"13px",color:win==="b"?C.mint:C.textPrimary,width:"37%",background:win==="b"?"rgba(16,185,129,0.08)":"transparent"}}>{b||"—"}</td>
+          <td style={{padding:"10px 14px",color:C.textMuted,fontSize:"0.8125rem",fontWeight:600,width:"26%"}}>{label}</td>
+          <td style={{padding:"10px 14px",fontSize:"0.8125rem",color:win==="a"?C.mint:C.textPrimary,width:"37%",background:win==="a"?"rgba(16,185,129,0.08)":"transparent"}}>{a||"—"}</td>
+          <td style={{padding:"10px 14px",fontSize:"0.8125rem",color:win==="b"?C.mint:C.textPrimary,width:"37%",background:win==="b"?"rgba(16,185,129,0.08)":"transparent"}}>{b||"—"}</td>
         </tr>
       );
     };
@@ -2046,10 +2049,10 @@ export default function App() {
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px",marginBottom:"24px"}}>
           {[["A",roleA,setRoleA,"sky"],["B",roleB,setRoleB,"accent"]].map(([label,val,setter,col])=>(
             <div key={label}>
-              <div style={{color:C[col],fontSize:"13px",marginBottom:"6px",fontWeight:700}}>Role {label}</div>
+              <div style={{color:C[col],fontSize:"0.8125rem",marginBottom:"6px",fontWeight:700}}>Role {label}</div>
               <select value={val} onChange={e=>setter(e.target.value)}
                 style={{width:"100%",padding:"10px 12px",background:C.inputBg||C.card,color:C.textPrimary,
-                  border:`1px solid ${C.cardBorder}`,borderRadius:"10px",fontSize:"14px"}}>
+                  border:`1px solid ${C.cardBorder}`,borderRadius:"10px",fontSize:"0.875rem"}}>
                 <option value="">— Select a career —</option>
                 {allNames.map(n=><option key={n} value={n}>{n}</option>)}
               </select>
@@ -2060,9 +2063,9 @@ export default function App() {
           <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",overflow:"hidden"}}>
             <table style={{width:"100%",borderCollapse:"collapse"}}>
               <thead><tr style={{background:C.bg}}>
-                <th style={{padding:"12px 14px",color:C.textMuted,fontSize:"11px",textAlign:"left",textTransform:"uppercase",letterSpacing:"0.5px"}}>Category</th>
-                <th style={{padding:"12px 14px",color:C.sky,fontSize:"15px",fontWeight:700,textAlign:"left"}}>{roleA}</th>
-                <th style={{padding:"12px 14px",color:C.accent,fontSize:"15px",fontWeight:700,textAlign:"left"}}>{roleB}</th>
+                <th style={{padding:"12px 14px",color:C.textMuted,fontSize:"0.6875rem",textAlign:"left",textTransform:"uppercase",letterSpacing:"0.5px"}}>Category</th>
+                <th style={{padding:"12px 14px",color:C.sky,fontSize:"0.9375rem",fontWeight:700,textAlign:"left"}}>{roleA}</th>
+                <th style={{padding:"12px 14px",color:C.accent,fontSize:"0.9375rem",fontWeight:700,textAlign:"left"}}>{roleB}</th>
               </tr></thead>
               <tbody>
                 <Row label="Field" a={careerA.Category} b={careerB.Category}/>
@@ -2085,8 +2088,8 @@ export default function App() {
           </div>
         ):(
           <div style={{textAlign:"center",padding:"56px 20px",color:C.textMuted}}>
-            <div style={{fontSize:"48px",marginBottom:"14px"}}>⚖️</div>
-            <p style={{margin:0,fontSize:"15px"}}>Select two career roles above to compare them</p>
+            <div style={{fontSize:"3rem",marginBottom:"14px"}}>⚖️</div>
+            <p style={{margin:0,fontSize:"0.9375rem"}}>Select two career roles above to compare them</p>
           </div>
         )}
       </div>
@@ -2151,7 +2154,7 @@ export default function App() {
           {cats.map(c=><button key={c} onClick={()=>setCatF(c)}
             style={{padding:"6px 14px",borderRadius:"20px",border:`1px solid ${C.cardBorder}`,
               background:catF===c?C.sky:"transparent",color:catF===c?"#fff":C.textSecondary,
-              cursor:"pointer",fontSize:"13px",fontWeight:catF===c?700:400}}>{c}</button>)}
+              cursor:"pointer",fontSize:"0.8125rem",fontWeight:catF===c?700:400}}>{c}</button>)}
         </div>
         <div style={{display:"grid",gap:"10px"}}>
           {filtered.map((col,i)=>(
@@ -2159,16 +2162,16 @@ export default function App() {
               padding:"14px 18px",display:"flex",gap:"14px",alignItems:"flex-start"}}>
               <div style={{width:"34px",height:"34px",borderRadius:"50%",background:`${C.sky}20`,border:`2px solid ${C.sky}`,
                 display:"flex",alignItems:"center",justifyContent:"center",
-                color:C.sky,fontWeight:700,fontSize:"13px",flexShrink:0}}>{col.r}</div>
+                color:C.sky,fontWeight:700,fontSize:"0.8125rem",flexShrink:0}}>{col.r}</div>
               <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:700,fontSize:"15px",color:C.textPrimary}}>{col.n}</div>
-                <div style={{color:C.textSecondary,fontSize:"12px",margin:"3px 0"}}>
+                <div style={{fontWeight:700,fontSize:"0.9375rem",color:C.textPrimary}}>{col.n}</div>
+                <div style={{color:C.textSecondary,fontSize:"0.75rem",margin:"3px 0"}}>
                   📍 {col.loc} &nbsp;·&nbsp; 📝 Exam: <span style={{color:C.gold}}>{col.exam}</span>
                 </div>
-                <div style={{color:C.mint,fontSize:"12px",marginTop:"4px"}}>✨ {col.note}</div>
+                <div style={{color:C.mint,fontSize:"0.75rem",marginTop:"4px"}}>✨ {col.note}</div>
               </div>
               <span style={{background:`${C.sky}15`,color:C.sky,padding:"3px 10px",
-                borderRadius:"10px",fontSize:"11px",fontWeight:600,flexShrink:0,whiteSpace:"nowrap"}}>{col.c}</span>
+                borderRadius:"10px",fontSize:"0.6875rem",fontWeight:600,flexShrink:0,whiteSpace:"nowrap"}}>{col.c}</span>
             </div>
           ))}
         </div>
@@ -2231,8 +2234,8 @@ export default function App() {
     const Bar=({label,val,col})=>(
       <div style={{marginBottom:"12px"}}>
         <div style={{display:"flex",justifyContent:"space-between",marginBottom:"4px"}}>
-          <span style={{color:C.textSecondary,fontSize:"13px"}}>{label}</span>
-          <span style={{color:C.textPrimary,fontSize:"13px",fontWeight:700}}>{val}%</span>
+          <span style={{color:C.textSecondary,fontSize:"0.8125rem"}}>{label}</span>
+          <span style={{color:C.textPrimary,fontSize:"0.8125rem",fontWeight:700}}>{val}%</span>
         </div>
         <div style={{background:C.cardBorder,borderRadius:"6px",height:"10px"}}>
           <div style={{width:`${val}%`,background:col,borderRadius:"6px",height:"10px",
@@ -2248,7 +2251,7 @@ export default function App() {
             <button key={k} onClick={()=>setSel(k)}
               style={{padding:"8px 16px",borderRadius:"20px",border:`1px solid ${C.cardBorder}`,
                 background:sel===k?C.teal:"transparent",color:sel===k?"#fff":C.textSecondary,
-                cursor:"pointer",fontSize:"13px",fontWeight:sel===k?700:400}}>
+                cursor:"pointer",fontSize:"0.8125rem",fontWeight:sel===k?700:400}}>
               {SIMS[k].e} {k}
             </button>
           ))}
@@ -2256,36 +2259,36 @@ export default function App() {
         {sim?(
           <div style={{display:"grid",gap:"16px"}}>
             <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",padding:"20px"}}>
-              <div style={{fontWeight:700,fontSize:"15px",color:C.teal,marginBottom:"14px"}}>💡 Reality Check</div>
-              <p style={{color:C.textPrimary,lineHeight:1.75,margin:"0 0 18px",fontSize:"14px"}}>{sim.reality}</p>
+              <div style={{fontWeight:700,fontSize:"0.9375rem",color:C.teal,marginBottom:"14px"}}>💡 Reality Check</div>
+              <p style={{color:C.textPrimary,lineHeight:1.75,margin:"0 0 18px",fontSize:"0.875rem"}}>{sim.reality}</p>
               <Bar label="Work Stress" val={sim.stress} col={sim.stress>80?C.accent:sim.stress>60?C.gold:C.mint}/>
               <Bar label="Job Satisfaction" val={sim.sat} col={C.mint}/>
               <Bar label="Work from Home %" val={sim.wfh} col={C.sky}/>
             </div>
             <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",padding:"20px"}}>
-              <div style={{fontWeight:700,fontSize:"15px",color:C.gold,marginBottom:"14px"}}>🕐 A Typical Work Day</div>
+              <div style={{fontWeight:700,fontSize:"0.9375rem",color:C.gold,marginBottom:"14px"}}>🕐 A Typical Work Day</div>
               {sim.day.map((item,i)=>(
                 <div key={i} style={{display:"flex",gap:"12px",marginBottom:"10px",alignItems:"flex-start"}}>
                   <div style={{width:"8px",height:"8px",borderRadius:"50%",background:C.gold,
                     flexShrink:0,marginTop:"6px"}}/>
-                  <span style={{color:C.textSecondary,fontSize:"13px",lineHeight:1.65}}>{item}</span>
+                  <span style={{color:C.textSecondary,fontSize:"0.8125rem",lineHeight:1.65}}>{item}</span>
                 </div>
               ))}
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"16px"}}>
               <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",padding:"20px"}}>
-                <div style={{fontWeight:700,fontSize:"15px",color:C.lavender,marginBottom:"12px"}}>✅ Key Tasks</div>
+                <div style={{fontWeight:700,fontSize:"0.9375rem",color:C.lavender,marginBottom:"12px"}}>✅ Key Tasks</div>
                 {sim.tasks.map((t,i)=>(
-                  <div key={i} style={{color:C.textSecondary,fontSize:"13px",marginBottom:"8px",
+                  <div key={i} style={{color:C.textSecondary,fontSize:"0.8125rem",marginBottom:"8px",
                     display:"flex",gap:"8px",alignItems:"flex-start"}}>
                     <span style={{color:C.lavender,flexShrink:0}}>→</span>{t}
                   </div>
                 ))}
               </div>
               <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",padding:"20px"}}>
-                <div style={{fontWeight:700,fontSize:"15px",color:C.mint,marginBottom:"12px"}}>📈 Promotion Path</div>
+                <div style={{fontWeight:700,fontSize:"0.9375rem",color:C.mint,marginBottom:"12px"}}>📈 Promotion Path</div>
                 {sim.promo.map((p,i)=>(
-                  <div key={i} style={{color:C.textSecondary,fontSize:"12px",marginBottom:"10px",
+                  <div key={i} style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"10px",
                     borderLeft:`3px solid ${C.mint}`,paddingLeft:"10px",lineHeight:1.55}}>{p}</div>
                 ))}
               </div>
@@ -2293,8 +2296,8 @@ export default function App() {
           </div>
         ):(
           <div style={{textAlign:"center",padding:"64px 20px",color:C.textMuted}}>
-            <div style={{fontSize:"52px",marginBottom:"16px"}}>💼</div>
-            <p style={{margin:0,fontSize:"15px"}}>Pick a career above to simulate a day in that role</p>
+            <div style={{fontSize:"3.25rem",marginBottom:"16px"}}>💼</div>
+            <p style={{margin:0,fontSize:"0.9375rem"}}>Pick a career above to simulate a day in that role</p>
           </div>
         )}
       </div>
@@ -2323,7 +2326,7 @@ export default function App() {
       <div style={{padding:"24px 20px",maxWidth:"1000px",margin:"0 auto"}}>
         <PageHeader title="📉 5-Year Job Market Forecast (2025–2030)" subtitle="Projected demand trends, emerging roles and automation risk across all career categories." page="jobmarket5" color={C.accent}/>
         <div style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"12px",padding:"14px 18px",marginBottom:"20px"}}>
-          <p style={{margin:0,color:C.textSecondary,lineHeight:1.65,fontSize:"13px"}}>
+          <p style={{margin:0,color:C.textSecondary,lineHeight:1.65,fontSize:"0.8125rem"}}>
             📌 Based on WEF Future of Jobs Report 2023, NASSCOM talent forecasts, NITI Aayog AI strategy and current Indian hiring data. 
             Trend = projected % change in total job openings by 2030. Automation risk = estimated % of current tasks automatable by AI/robotics.
           </p>
@@ -2332,17 +2335,17 @@ export default function App() {
           {FORECAST.map((f,i)=>(
             <div key={i} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:"14px",padding:"20px"}}>
               <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"10px",flexWrap:"wrap",gap:"8px"}}>
-                <div style={{fontWeight:700,fontSize:"16px",color:C.textPrimary}}>{f.cat}</div>
+                <div style={{fontWeight:700,fontSize:"1rem",color:C.textPrimary}}>{f.cat}</div>
                 <div style={{display:"flex",gap:"8px",alignItems:"center",flexWrap:"wrap"}}>
-                  <span style={{background:`${f.col}18`,color:f.col,padding:"4px 12px",borderRadius:"12px",fontSize:"12px",fontWeight:700}}>{f.outlook}</span>
-                  <span style={{background:`${C.mint}18`,color:C.mint,padding:"4px 10px",borderRadius:"12px",fontSize:"13px",fontWeight:700}}>+{f.trend}% jobs</span>
+                  <span style={{background:`${f.col}18`,color:f.col,padding:"4px 12px",borderRadius:"12px",fontSize:"0.75rem",fontWeight:700}}>{f.outlook}</span>
+                  <span style={{background:`${C.mint}18`,color:C.mint,padding:"4px 10px",borderRadius:"12px",fontSize:"0.8125rem",fontWeight:700}}>+{f.trend}% jobs</span>
                 </div>
               </div>
-              <p style={{color:C.textSecondary,fontSize:"13px",lineHeight:1.65,margin:"0 0 14px"}}>{f.note}</p>
+              <p style={{color:C.textSecondary,fontSize:"0.8125rem",lineHeight:1.65,margin:"0 0 14px"}}>{f.note}</p>
               <div style={{marginBottom:"8px"}}>
                 <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
-                  <span style={{color:C.textMuted,fontSize:"12px"}}>📈 Job Growth Trend</span>
-                  <span style={{color:C.mint,fontSize:"12px",fontWeight:700}}>+{f.trend}%</span>
+                  <span style={{color:C.textMuted,fontSize:"0.75rem"}}>📈 Job Growth Trend</span>
+                  <span style={{color:C.mint,fontSize:"0.75rem",fontWeight:700}}>+{f.trend}%</span>
                 </div>
                 <div style={{background:C.cardBorder,borderRadius:"4px",height:"8px"}}>
                   <div style={{width:`${Math.min(100,f.trend*2)}%`,background:f.col,borderRadius:"4px",height:"8px"}}/>
@@ -2350,8 +2353,8 @@ export default function App() {
               </div>
               <div style={{marginBottom:"14px"}}>
                 <div style={{display:"flex",justifyContent:"space-between",marginBottom:"3px"}}>
-                  <span style={{color:C.textMuted,fontSize:"12px"}}>⚠️ Automation Risk</span>
-                  <span style={{color:f.auto>40?C.accent:f.auto>25?C.gold:C.mint,fontSize:"12px",fontWeight:700}}>{f.auto}%</span>
+                  <span style={{color:C.textMuted,fontSize:"0.75rem"}}>⚠️ Automation Risk</span>
+                  <span style={{color:f.auto>40?C.accent:f.auto>25?C.gold:C.mint,fontSize:"0.75rem",fontWeight:700}}>{f.auto}%</span>
                 </div>
                 <div style={{background:C.cardBorder,borderRadius:"4px",height:"8px"}}>
                   <div style={{width:`${f.auto}%`,background:f.auto>40?C.accent:f.auto>25?C.gold:C.mint,borderRadius:"4px",height:"8px"}}/>
@@ -2359,12 +2362,12 @@ export default function App() {
               </div>
               <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"12px"}}>
                 <div>
-                  <div style={{color:C.mint,fontSize:"12px",fontWeight:700,marginBottom:"6px"}}>🚀 Emerging Roles</div>
-                  {f.emerging.map((r,j)=><div key={j} style={{color:C.textSecondary,fontSize:"12px",marginBottom:"4px",display:"flex",gap:"6px"}}><span style={{color:C.mint,flexShrink:0}}>+</span>{r}</div>)}
+                  <div style={{color:C.mint,fontSize:"0.75rem",fontWeight:700,marginBottom:"6px"}}>🚀 Emerging Roles</div>
+                  {f.emerging.map((r,j)=><div key={j} style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"4px",display:"flex",gap:"6px"}}><span style={{color:C.mint,flexShrink:0}}>+</span>{r}</div>)}
                 </div>
                 <div>
-                  <div style={{color:C.accent,fontSize:"12px",fontWeight:700,marginBottom:"6px"}}>📉 Declining Roles</div>
-                  {f.declining.map((r,j)=><div key={j} style={{color:C.textSecondary,fontSize:"12px",marginBottom:"4px",display:"flex",gap:"6px"}}><span style={{color:C.accent,flexShrink:0}}>−</span>{r}</div>)}
+                  <div style={{color:C.accent,fontSize:"0.75rem",fontWeight:700,marginBottom:"6px"}}>📉 Declining Roles</div>
+                  {f.declining.map((r,j)=><div key={j} style={{color:C.textSecondary,fontSize:"0.75rem",marginBottom:"4px",display:"flex",gap:"6px"}}><span style={{color:C.accent,flexShrink:0}}>−</span>{r}</div>)}
                 </div>
               </div>
             </div>
@@ -2404,7 +2407,6 @@ const currentAssessmentSnapshot = {
           onCourseComplete={(results,traits)=>{setAdvCourseResults(results);setAdvCourseTraits(traits);setAdvResultsTab("course");setSession("advresults");}}
           onNavigate={navTo}
           isDark={isDark}
-          fontSize={fontSize}
         />;
       case "advresults": return renderAdvResults();
       case "dashboard":  return renderDashboard();
@@ -2426,9 +2428,10 @@ const currentAssessmentSnapshot = {
     }
   };
 
-  return(<div style={{minHeight:"100vh",width:"100%",maxWidth:"100vw",overflowX:"hidden",background:C.bg,color:C.textPrimary,fontFamily:"Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",display:"flex",flexDirection:"column",fontSize:`${fontSize}px`,zoom:"100%",WebkitTextSizeAdjust:"100%"}}>
+  return(<div style={{minHeight:"100vh",width:"100%",maxWidth:"100vw",overflowX:"hidden",background:C.bg,color:C.textPrimary,fontFamily:"Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",display:"flex",flexDirection:"column",fontSize:"0.9375rem",WebkitTextSizeAdjust:"100%"}}>
     <style>{`
       *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+      html{--cc-text-scale:${fontSize / DEFAULT_FONT_SIZE}}
       html,body,#root{width:100%;max-width:100vw;overflow-x:hidden;font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif}
       ::-webkit-scrollbar{width:5px;height:5px}
       ::-webkit-scrollbar-track{background:transparent}
@@ -2444,34 +2447,33 @@ const currentAssessmentSnapshot = {
     `}</style>
     <div style={{position:"sticky",top:0,zIndex:100,background:C.navBg,borderBottom:`1.5px solid ${C.cardBorder}`,width:"100%",maxWidth:"100vw",backdropFilter:"blur(12px)",WebkitBackdropFilter:"blur(12px)"}}>
       {/* Top bar */}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 20px"}}>
+      <div className="cc-top-bar">
         <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
           <button onClick={()=>setSession("home")}
             style={{background:C.accent,color:"#fff",border:"none",
-              borderRadius:"10px",padding:"7px 16px",cursor:"pointer",fontWeight:700,fontSize:"13px",
+              borderRadius:"10px",padding:"7px 16px",cursor:"pointer",fontWeight:700,fontSize:"0.8125rem",
               letterSpacing:"0.01em",transition:"all 0.15s ease"}}>
             ← Home
           </button>
-          <span style={{color:C.textPrimary,fontWeight:800,fontSize:"15px",letterSpacing:"-0.02em"}}>
+          <span style={{color:C.textPrimary,fontWeight:800,fontSize:"0.9375rem",letterSpacing:"-0.02em"}}>
             Career<span style={{color:C.accent}}>Compass</span>
           </span>
         </div>
-        <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+        <div className="cc-top-bar-actions">
           <AuthPanel />
-          <div style={{display:"flex",alignItems:"center",gap:"4px",background:C.card,border:`1.5px solid ${C.cardBorder}`,borderRadius:"10px",padding:"4px 8px"}}>
-            <span style={{color:C.textMuted,fontSize:"10px",fontWeight:600}}>A</span>
-            <button onClick={()=>setFontSize(f=>Math.max(12,f-1))}
-              style={{background:"transparent",border:"none",color:C.textSecondary,width:"22px",height:"22px",
-                cursor:"pointer",fontSize:"16px",lineHeight:1,padding:0,borderRadius:"6px"}}>−</button>
-            <button onClick={()=>setFontSize(f=>Math.min(20,f+1))}
-              style={{background:"transparent",border:"none",color:C.textSecondary,width:"22px",height:"22px",
-                cursor:"pointer",fontSize:"16px",lineHeight:1,padding:0,borderRadius:"6px"}}>+</button>
-            <span style={{color:C.textMuted,fontSize:"13px",fontWeight:600}}>A</span>
+          <div className="cc-text-size" role="group" aria-label="Text size"
+            style={{background:C.card,borderColor:C.cardBorder,color:C.textSecondary}}>
+            <span aria-hidden="true" style={{color:C.textMuted,fontSize:"0.625rem",fontWeight:600}}>A</span>
+            <button type="button" aria-label="Decrease text size" disabled={fontSize === MIN_FONT_SIZE}
+              onClick={()=>setFontSize(f=>Math.max(MIN_FONT_SIZE,f-1))}>−</button>
+            <button type="button" aria-label="Increase text size" disabled={fontSize === MAX_FONT_SIZE}
+              onClick={()=>setFontSize(f=>Math.min(MAX_FONT_SIZE,f+1))}>+</button>
+            <span aria-hidden="true" style={{color:C.textMuted,fontSize:"0.8125rem",fontWeight:600}}>A</span>
           </div>
           <button onClick={()=>setIsDark(d=>!d)}
             style={{background:isDark?"rgba(245,245,247,0.12)":"rgba(17,17,30,0.08)",
               color:C.textPrimary,border:`1.5px solid ${C.cardBorder}`,borderRadius:"10px",
-              padding:"6px 14px",cursor:"pointer",fontSize:"12px",fontWeight:600,
+              padding:"6px 14px",cursor:"pointer",fontSize:"0.75rem",fontWeight:600,
               display:"flex",alignItems:"center",gap:"5px",whiteSpace:"nowrap"}}>
             {isDark?"☀️ Light mode":"🌙 Dark mode"}
           </button>
@@ -2487,7 +2489,7 @@ const currentAssessmentSnapshot = {
           }} style={{background:session===s.id?C.accent:"transparent",
             color:session===s.id?"#fff":C.textSecondary,
             border:session===s.id?`1.5px solid ${C.accent}`:"1.5px solid transparent",
-            borderRadius:"10px",padding:"6px 14px",fontSize:"12.5px",fontWeight:session===s.id?700:500,
+            borderRadius:"10px",padding:"6px 14px",fontSize:"0.78125rem",fontWeight:session===s.id?700:500,
             cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap",
             boxShadow:session===s.id?`0 2px 10px ${C.accent}33`:"none",
             letterSpacing:"0.01em"}}>{s.label}

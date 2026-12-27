@@ -4,7 +4,7 @@
   align-items: start;
   gap: 16px;
   color: var(--cc-text);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .resume-builder-drafts,
@@ -17,17 +17,17 @@
 }
 
 .resume-builder h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
 
 .resume-builder h3 {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .resume-builder p {
   color: var(--cc-muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .resume-builder-drafts p {
@@ -47,7 +47,7 @@
   background: var(--cc-soft);
   color: inherit;
   padding: 7px 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 650;
 }
 
@@ -65,7 +65,7 @@
 
 .resume-builder-drafts li button span {
   color: var(--cc-muted);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -135,7 +135,7 @@
   display: grid;
   gap: 4px;
   min-width: 0;
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .resume-builder input,
@@ -147,7 +147,7 @@
   border: 1px solid var(--cc-border);
   border-radius: 8px;
   padding: 8px 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .resume-builder textarea {
